@@ -94,16 +94,16 @@ def validate_assessment(claim: Claim, assessment: Assessment | None, evidence: d
     )
 
 
-async def verify_sections(sections: dict[str, str], evidence: list[dict], *, chat=None) -> dict[str, list[ClaimVerdict]]:
+async def verify_sections(
+    sections: dict[str, str], evidence: list[dict], *, chat=None, usage: list[int] | None = None,
+) -> dict[str, list[ClaimVerdict]]:
     claims = [(section, claim) for section, draft in sections.items() for claim in split_claims(draft)]
     results: dict[str, list[ClaimVerdict]] = {section: [] for section in sections}
     if not claims:
         return results
     chat = chat if chat is not None else build_chat_model("claim_verifier")
-    structured = (
-        chat.with_structured_output(VerificationBatch, method="json_schema", strict=True)
-        if isinstance(chat, ChatGroq) else chat.with_structured_output(VerificationBatch)
-    )
+    options = {"method": "json_schema", "strict": True} if isinstance(chat, ChatGroq) else {}
+    structured = chat.with_structured_output(VerificationBatch, include_raw=usage is not None, **options)
     sources = {
         item["evidence_id"]: {key: item.get(key) for key in ("type", "summary", "outcome")}
         for item in evidence
@@ -115,6 +115,9 @@ async def verify_sections(sections: dict[str, str], evidence: list[dict], *, cha
             "evidence": sources,
         })),
     ])
+    if usage is not None:
+        usage.append((batch["raw"].usage_metadata or {}).get("total_tokens", 0))
+        batch = batch["parsed"]
     if not isinstance(batch, VerificationBatch):
         raise TypeError("Claim verifier returned no valid assessment. The draft cannot be previewed.")
     by_claim = {}

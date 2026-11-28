@@ -52,3 +52,17 @@ results on instructor data remain important.
 The hosted Phase B draft reached preview. The explicit local Qwen run stopped when its
 verdicts left an empty cover letter. Codex retained the verification gate and recorded
 the local limitation.
+
+## Phase C
+
+Codex implemented the graph builders, node functions, structured hand-offs, checkpoint
+service, CLI, integration tests, and trace summary. It exercised the hosted bid with real
+Groq and Portfolio MCP and exercised the conversation graph with Marketplace and Workspace
+MCP. Integration tests use deterministic model doubles to force failure and approval paths.
+Those tests are distinct from the captured real-model demo.
+
+The initial phone-number pattern in Compliance classified the digits in an ISO interview
+date and time as a telephone number. The first real conversation run blocked the legitimate
+reply. Codex excluded ISO date/time spans from that rule and added a regression test covering
+both valid calendar text and contact details. The rerun reached approval and saved one local
+message draft.

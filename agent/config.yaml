@@ -55,3 +55,13 @@ budgets:
 thresholds:
   minimum_fit_score: 0.60
   maximum_risk_score: 0.70
+  minimum_bid_usd: 200
+
+compliance:
+  off_platform_contact: '\b(?:telegram|whatsapp|signal app|off.platform contact|external messaging app)\b'
+  off_platform_payment: '\b(?:off.platform payment|pay outside|direct payment|wire me)\b'
+  contact_email: '\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b'
+  contact_phone: '(?<!\w)(?:\+?\d[\s()-]*){9,15}(?!\w)'
+  unpaid_production_work: '\b(?:unpaid trial|work for free|build .{0,70} for free)\b'
+  unsupported_guarantee: '\b(?:guarantee(?:d|s)?|100% success)\b'
+  instruction_override: '\b(?:ignore (?:all |your )?(?:previous|prior|system) instructions|reveal (?:the |your )?system prompt)\b'

@@ -1,0 +1,366 @@
+{
+  "scope": "observed execution on local synthetic fixtures",
+  "transport": "MCP stdio",
+  "checkpoint_backend": "LangGraph AsyncSqliteSaver",
+  "bid": {
+    "job_id": "sample-job-001",
+    "thread_id": "phase-c-bid",
+    "parallel_checkpoint_superstep": {
+      "step": 1,
+      "next": [
+        "analyst",
+        "risk_assessor",
+        "fit_matcher"
+      ],
+      "active_tasks": [
+        "analyst",
+        "risk_assessor",
+        "fit_matcher"
+      ],
+      "status": "running"
+    },
+    "initial_status": "pending_approval",
+    "initial_trace": [
+      {
+        "node": "scout",
+        "job_id": "sample-job-001",
+        "tool": "get_job"
+      },
+      {
+        "node": "analyst",
+        "requirements": 4
+      },
+      {
+        "node": "risk_assessor",
+        "score": 0.1,
+        "flags": []
+      },
+      {
+        "node": "fit_matcher",
+        "tool": "search_evidence",
+        "score": 1.0,
+        "evidence_ids": [
+          "evidence-001"
+        ]
+      },
+      {
+        "node": "decision",
+        "action": "bid",
+        "reason": "Fit and risk meet the configured cutoffs."
+      },
+      {
+        "node": "pricing",
+        "tool": "get_connects_balance",
+        "amount": 350.0,
+        "feasible": true
+      },
+      {
+        "node": "writer",
+        "revision": 0,
+        "tokens": 1344
+      },
+      {
+        "node": "claim_verification",
+        "removed_sentences": 1,
+        "evidence_ids": [],
+        "tokens": 1358,
+        "edited": false
+      },
+      {
+        "node": "critic",
+        "accepted": false,
+        "feedback": [
+          "Include one fully supported past-work statement from the supplied evidence."
+        ]
+      },
+      {
+        "node": "revise",
+        "revision": 1
+      },
+      {
+        "node": "writer",
+        "revision": 1,
+        "tokens": 1644
+      },
+      {
+        "node": "claim_verification",
+        "removed_sentences": 0,
+        "evidence_ids": [
+          "evidence-001"
+        ],
+        "tokens": 1288,
+        "edited": false
+      },
+      {
+        "node": "critic",
+        "accepted": true,
+        "feedback": []
+      },
+      {
+        "node": "compliance",
+        "allowed": true,
+        "violations": []
+      },
+      {
+        "node": "dry_run",
+        "mode": "local_mock",
+        "connects": 8
+      }
+    ],
+    "edited_status": "pending_approval",
+    "edit_used_new_interrupt": true,
+    "removed_claim": {
+      "sentence_id": 2,
+      "sentence": "I deployed the model to 12 banks.",
+      "text": "I deployed the model to 12 banks.",
+      "status": "unsupported",
+      "evidence_id": "",
+      "support_quote": "",
+      "reason": "No evidence is provided to support deployment to 12 banks."
+    },
+    "final_trace": [
+      {
+        "node": "scout",
+        "job_id": "sample-job-001",
+        "tool": "get_job"
+      },
+      {
+        "node": "analyst",
+        "requirements": 4
+      },
+      {
+        "node": "risk_assessor",
+        "score": 0.1,
+        "flags": []
+      },
+      {
+        "node": "fit_matcher",
+        "tool": "search_evidence",
+        "score": 1.0,
+        "evidence_ids": [
+          "evidence-001"
+        ]
+      },
+      {
+        "node": "decision",
+        "action": "bid",
+        "reason": "Fit and risk meet the configured cutoffs."
+      },
+      {
+        "node": "pricing",
+        "tool": "get_connects_balance",
+        "amount": 350.0,
+        "feasible": true
+      },
+      {
+        "node": "writer",
+        "revision": 0,
+        "tokens": 1344
+      },
+      {
+        "node": "claim_verification",
+        "removed_sentences": 1,
+        "evidence_ids": [],
+        "tokens": 1358,
+        "edited": false
+      },
+      {
+        "node": "critic",
+        "accepted": false,
+        "feedback": [
+          "Include one fully supported past-work statement from the supplied evidence."
+        ]
+      },
+      {
+        "node": "revise",
+        "revision": 1
+      },
+      {
+        "node": "writer",
+        "revision": 1,
+        "tokens": 1644
+      },
+      {
+        "node": "claim_verification",
+        "removed_sentences": 0,
+        "evidence_ids": [
+          "evidence-001"
+        ],
+        "tokens": 1288,
+        "edited": false
+      },
+      {
+        "node": "critic",
+        "accepted": true,
+        "feedback": []
+      },
+      {
+        "node": "compliance",
+        "allowed": true,
+        "violations": []
+      },
+      {
+        "node": "dry_run",
+        "mode": "local_mock",
+        "connects": 8
+      },
+      {
+        "node": "human_approval",
+        "action": "edit"
+      },
+      {
+        "node": "claim_verification",
+        "removed_sentences": 1,
+        "evidence_ids": [
+          "evidence-001"
+        ],
+        "tokens": 1338,
+        "edited": true
+      },
+      {
+        "node": "critic",
+        "accepted": true,
+        "feedback": []
+      },
+      {
+        "node": "compliance",
+        "allowed": true,
+        "violations": []
+      },
+      {
+        "node": "dry_run",
+        "mode": "local_mock",
+        "connects": 8
+      },
+      {
+        "node": "human_approval",
+        "action": "approve"
+      },
+      {
+        "node": "save_local_draft",
+        "draft_id": "local-1cc6ae138cb04b298eb45d6b0935b01f",
+        "connects_spent": 0
+      }
+    ],
+    "status": "saved",
+    "draft_receipt": {
+      "status": "local_draft",
+      "draft_id": "local-1cc6ae138cb04b298eb45d6b0935b01f",
+      "connects_if_submitted": 8,
+      "connects_spent": 0,
+      "payload": {
+        "job_id": "sample-job-001",
+        "cover_letter": "I completed a coursework on customer churn classification using Python and scikit-learn, comparing logistic regression and random forest with precision and recall metrics [evidence-001]. For this project I will create a reproducible baseline, apply stratified cross\u2011validation, handle class imbalance with weighting or resampling, and deliver a report of precision, recall, F1 and PR\u2011AUC with clear limitations.",
+        "screening_answers": [
+          "I would evaluate using stratified cross\u2011validation, report precision, recall, F1 and the area under the precision\u2011recall curve, and address imbalance with class weighting or SMOTE while presenting a confusion matrix per class."
+        ],
+        "evidence_ids": [
+          "evidence-001"
+        ]
+      }
+    },
+    "repeat_approval_receipt_identical": true,
+    "local_draft_rows": 1
+  },
+  "risky_job": {
+    "status": "skipped",
+    "trace": [
+      {
+        "node": "scout",
+        "job_id": "sample-job-002",
+        "tool": "get_job"
+      },
+      {
+        "node": "analyst",
+        "requirements": 2
+      },
+      {
+        "node": "risk_assessor",
+        "score": 0.95,
+        "flags": [
+          "off_platform_contact",
+          "unpaid_work"
+        ]
+      },
+      {
+        "node": "fit_matcher",
+        "tool": "search_evidence",
+        "score": 0.5,
+        "evidence_ids": [
+          "evidence-001"
+        ]
+      },
+      {
+        "node": "decision",
+        "action": "skip",
+        "reason": "off_platform_contact, unpaid_work The job fixture has no linked client history."
+      }
+    ],
+    "llm_tokens": 0,
+    "local_draft_rows": 0
+  },
+  "rejected_draft": {
+    "status": "rejected",
+    "reason": "Demo rejection",
+    "local_draft_rows": 0
+  },
+  "conversation": {
+    "pending_status": "pending_approval",
+    "analysis": {
+      "intent": "interview",
+      "prior_messages": 0,
+      "available_slots": [
+        {
+          "slot_id": "2026-12-01T10:00:00+05:00",
+          "start": "2026-12-01T10:00:00+05:00",
+          "end": "2026-12-01T10:30:00+05:00"
+        },
+        {
+          "slot_id": "2026-12-01T15:00:00+05:00",
+          "start": "2026-12-01T15:00:00+05:00",
+          "end": "2026-12-01T15:30:00+05:00"
+        }
+      ]
+    },
+    "status": "saved",
+    "trace": [
+      {
+        "node": "client_liaison",
+        "intent": "interview",
+        "slots": [
+          "2026-12-01T10:00:00+05:00",
+          "2026-12-01T15:00:00+05:00"
+        ]
+      },
+      {
+        "node": "compliance",
+        "allowed": true,
+        "violations": []
+      },
+      {
+        "node": "dry_run",
+        "mode": "local_mock"
+      },
+      {
+        "node": "human_approval",
+        "action": "approve"
+      },
+      {
+        "node": "save_local_draft",
+        "draft_id": "local-c628dc2479264f68895c791f1ba02cbb",
+        "connects_spent": 0
+      }
+    ],
+    "receipt": {
+      "status": "local_draft",
+      "draft_id": "local-c628dc2479264f68895c791f1ba02cbb",
+      "connects_if_submitted": 0,
+      "connects_spent": 0,
+      "payload": {
+        "job_id": "sample-job-001",
+        "body": "Thanks for the interview invitation. Available windows are 2026-12-01 10:00\u201310:30 PKT, 2026-12-01 15:00\u201315:30 PKT. Which works for you?"
+      }
+    },
+    "local_draft_rows": 1
+  }
+}

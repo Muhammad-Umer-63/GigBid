@@ -1,6 +1,6 @@
 # Assignment Requirement Tracker
 
-Updated after Phase B. **Implemented** means a working implementation was exercised.
+Updated after Phase C. **Implemented** means a working implementation was exercised.
 **Partial** means some behavior was exercised and the listed work remains.
 **Pending** identifies work without a working implementation yet.
 
@@ -37,12 +37,12 @@ and labeled dev set are absent. Current fixture results are local demonstrations
 
 | Requirement | Status | Source | Verification | Remaining limitations |
 |---|---|---|---|---|
-| Model profiles, role routing and fallback | Partial | `agent/config.yaml`, `agent/settings.py` | Groq 20B and 120B active for local account. Groq 120B and local Qwen 3B exercised in the demo. | Graph integration and automatic runtime fallback. Compare at least two open configurations on the dev set. |
-| C1. Parallel bid graph and conversation graph | Pending | `agent/graphs/bid_graph.py`, `agent/graphs/conversation_graph.py` are stubs | None | Hand-written state graphs, `Send` fan-out, decision routing, price, draft, critique, compliance and client intents |
-| C2–C3. Typed state, reducers, hand-offs, trace and memory separation | Partial | `agent/state.py`, `agent/handoffs.py`, `agent/memory/promotion_rules.py` | Existing valid-score hand-off tests | Graph wiring and reducer behavior, remaining hand-off types, audit traces, style/outcome stores and explicit promotion |
-| C4. Bounded critic loop, compliance and budgets | Pending | Planned `agent/nodes/` and `agent/graphs/` | None | Two-revision maximum, compliance block rationale, step/token enforcement and needs-attention state |
-| C5. Interrupt approvals for proposals, messages and Connects | Pending | Planned graphs, API approval routes and web panel | Local preview spends zero. Agent allowlists exclude draft writes. | Durable interrupt/resume, approval payload, edit history and compliance recheck, rejection reasons, per-user autonomy |
-| C6–C7. Postgres durability, replay, failure handling and recovery | Pending | Planned `agent/graphs/`, `apps/api/`, `worker/` | SQLite draft idempotency demonstrated independently of graphs | Postgres checkpointer, crash/resume, history replay, node retry/timeouts, dead-letter and GigSim failure handling |
+| Model profiles, role routing and fallback | Partial | `agent/config.yaml`, `agent/settings.py`, `agent/agent_services.py` | Hosted Writer and Claim Verifier exercised on the live bid graph with model usage recorded. | Automatic model fallback and comparison of two open configurations on official data |
+| C1. Parallel bid graph and conversation graph | Partial | `agent/graphs/bid_graph.py`, `agent/graphs/conversation_graph.py`, `agent/nodes/` | Real SQLite checkpoint history shows Analyst, Risk and Fit in one superstep. Suitable and risky bid paths and interview liaison ran through real MCP. | Scout runs by selected job ID. Scheduled saved-search scouting, watch state, auto-ingested client messages and pipeline updates remain open. |
+| C2–C3. Typed state, reducers, hand-offs, trace and memory separation | Partial | `agent/state.py`, `agent/handoffs.py`, `agent/agent_services.py` | Parallel trace and token updates are reduced. Pydantic hand-offs and node outcomes captured in local workflow trace. | Promoted style and outcome stores, explicit durable memory and production trace |
+| C4. Bounded critic loop, compliance and budgets | Partial | `agent/nodes/critic.py`, `agent/nodes/compliance.py`, `agent/graphs/bid_graph.py`, `agent/config.yaml` | Hosted bid revised once. Tests force two revisions and verify terminal needs-attention. Contacts and guarantees are rule-checked. | Illustrative policy subset, budget checks use reported tokens after model calls, and the recursion limit raises a graph error. Official policy and calibration remain open. |
+| C5. Interrupt approvals for proposals, messages and Connects | Partial | `agent/nodes/approval.py`, both graphs, `agent/workflows.py` | Separate CLI processes edited and approved the original thread. Edit rechecked claims and issued a fresh interrupt. Rejection saved zero drafts. Approved bid and reply each saved one local draft and spent zero Connects. | Web approval, tenant authorization, external simulator actions, and style edit promotion |
+| C6–C7. Durability, replay, failure handling and recovery | Partial | `agent/workflows.py`, `tests/integration/test_workflows.py`, `mcp_servers/local_support.py` | SQLite restart/resume, stable draft receipts, checkpoint history and injected post-write failure/recovery test. | Assignment Postgres backend, multi-worker exclusion, failed-read/model recovery, dead-letter and official GigSim failure handling |
 | R&D C. Single ReAct vs supervisor vs hand-built graph on 50 jobs | Pending | Planned `evals/runners/` | None | Metrics, outcome comparison, rendered graphs and trace links for required scenarios |
 
 ## Part D — Web interface
@@ -62,7 +62,7 @@ and labeled dev set are absent. Current fixture results are local demonstrations
 |---|---|---|---|---|
 | E1. Redis worker, schedules and idempotent processing | Pending | `worker/README.md` is a scaffold | SQLite local-draft retries tested independently | Worker, saved search schedules, durable work and run deduplication |
 | E2. CI, smoke evaluation and gates | Partial | `.github/workflows/ci.yml`, `Makefile`, `tests/` | Unit, contract, local integration and Ruff pass locally | GitHub run, Playwright, reproducible measured results, 30-job smoke evaluation and thresholds |
-| E3. Trace propagation and node cost | Pending | Planned API, graph, MCP and trace configuration | CLI emits a demo JSON trace, including actual model token usage | Real tracing backend, shared trace IDs, audit correlation and measured costs |
+| E3. Trace propagation and node cost | Partial | `agent/state.py`, `agent/workflows.py`, `evals/results/local_workflow_demo.json` | CLI captured real graph node transitions and hosted token usage. | Tracing backend, shared end-to-end trace IDs, audit correlation and dollar cost |
 | E4. Injection, PII, encrypted OAuth and tenant isolation | Pending | Prompt groundwork in `agent/prompts/` | Hosted output manually reviewed | Measured injection resistance, redaction, encrypted tokens and per-tenant queries |
 | E5. Declare and measure p95 latency and cost budgets | Pending | Planned `evals/runners/`, `docs/RUNBOOK.md` | One model call yielded token counts | Budget declarations, measured workload results and optimization |
 | E6. Compose, public deployment and reviewer account | Pending | `infra/docker-compose.yml` is a stub | Python install and local service smoke checks | Service packaging, Compose stack, public URL and reviewer access |

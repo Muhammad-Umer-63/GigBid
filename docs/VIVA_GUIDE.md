@@ -256,6 +256,84 @@ The hosted end-to-end command reached the local dry-run proposal preview. On the
 Ollama end-to-end run, Qwen 3B's verification left an empty cover letter. The command
 stopped before the preview. Local embeddings and retrieval remained available.
 
+## Phase C — LangGraph orchestration
+
+### Follow the bid data
+
+| Node | Exact implementation | What to show live |
+|---|---|---|
+| Scout | `agent/nodes/scout.py:scout()` | Fetch the chosen job by ID through Marketplace MCP. Look at the `get_job` trace event and typed payload. |
+| Parallel analysis | `agent/graphs/bid_graph.py:split_analysis()`, `agent/nodes/analyst.py:analyze_job()`, `agent/nodes/risk_assessor.py:assess_risk()`, `agent/nodes/fit_matcher.py:match_fit()` | Three `Send` packets carry the same job. The nodes populate different state keys with validated summaries. Fit calls Portfolio MCP. A barrier waits for all three before `decide_bid()`. Print checkpoint history to show the shared superstep. |
+| Decision and price | `agent/graphs/bid_graph.py:decide_bid()`, `skip_price()`, `agent/nodes/pricing.py:quote_price()` | Risk/fit cutoffs route bid or skip. Pricing checks the mock Connects balance and uses the higher of the configured floor and client budget midpoint, constrained by the budget maximum. The suitable fixture produced USD 350 and a quote of eight hypothetical Connects. |
+| Writer and claim verifier | `agent/nodes/writer.py:write_proposal()`, `agent/nodes/claim_verifier.py:verify_proposal()`, `agent/agent_services.py:AgentServices.generate()`, `verify()` | Writer uses the configured 120B model and the prompt in `agent/prompts/bid_writer_v1.md`. The verifier uses the 20B role and strips unsupported sentences. Trace events record tokens and removals. |
+| Critic and Compliance | `agent/nodes/critic.py:critique_proposal()`, `agent/graphs/bid_graph.py:route_critique()`, `revise()`, `block()`, `agent/nodes/compliance.py:check_proposal()`, `check_text()` | Critic checks the sanitized cover and screening answers. It allows at most two revisions after the first attempt. Compliance checks configured rules from the illustrative policy. Add a Telegram address to an otherwise valid edit to test the guard. |
+| Review and save | `agent/graphs/bid_graph.py:preview_proposal()`, `approve_proposal()`, `save_proposal()`, `agent/nodes/approval.py:review()`, `draft_key()` | Only the dry run executes before `interrupt()`. The payload contains the exact local draft, evidence and claim verdicts, risk, fit and price. After an edit it is rechecked and a new interrupt appears. Approval saves that exact preview with a stable thread-derived key. |
+| Conversation | `agent/nodes/client_liaison.py:classify_message()`, `liaise()`, `format_slots()`, `agent/graphs/conversation_graph.py:build_conversation_graph()`, `verify_message_edit()`, `check_reply()`, `preview_reply()`, `approve_reply()`, `save_reply()` | The supplied client message is classified using rules. Interview suggestions come from Workspace MCP. The human reviews a local reply draft. A saved draft leaves the incoming messages unchanged. |
+| Reusable runtime | `agent/workflows.py:WorkflowService.start_bid()`, `start_conversation()`, `resume()`, `get_run()`, `history()` | Each API operation uses the original SQLite checkpoint thread. `WorkflowRun.pending` exposes the review payload and interrupt ID. The same service is ready to be called by FastAPI in Phase D. |
+
+### Run the workflow from PowerShell
+
+Run from the project root with Ollama and the configured Groq key available. This example
+uses a fresh thread ID and reuses the same two database paths across separate CLI processes.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$thread = 'viva-bid-' + [guid]::NewGuid().ToString('N').Substring(0,8)
+$arguments = @('-m','evals.runners.demo_graph',
+  '--checkpoint-db','data/processed/viva-checkpoints.sqlite3',
+  '--mock-db','data/processed/viva-drafts.sqlite3')
+$run = & $python @arguments bid $thread sample-job-001 | ConvertFrom-Json
+$run.pending[0].value.preview
+& $python @arguments history bid $thread
+$editedText = $run.state.preview.payload.cover_letter + ' I deployed the model to 12 banks.'
+$edited = & $python @arguments resume bid $thread edit --text $editedText --interrupt-id $run.pending[0].id | ConvertFrom-Json
+$edited.state.claim_verification.cover_letter
+& $python @arguments resume bid $thread approve --interrupt-id $edited.pending[0].id
+& $python @arguments resume bid $thread approve --interrupt-id $edited.pending[0].id
+```
+
+Use a new thread ID with `bid ... sample-job-002` to demonstrate skip. For rejection,
+start a separate suitable bid and resume with `reject --reason "Demo rejection"`.
+For conversation, use `conversation <thread> sample-job-001 "Can we book an interview?" --day 2026-12-01`
+and resume with `resume conversation <thread> approve`. The CLI also accepts `--output`
+before the subcommand to capture a complete JSON result.
+
+### What was actually observed
+
+- Suitable job `sample-job-001` reached review after one Critic revision. In its checkpoint
+  history, the three parallel analysis tasks were all scheduled at superstep 1.
+- The live verifier removed the injected claim about deployment to 12 banks after a human
+  edit. A new interrupt was issued. A new process resumed that interrupt and saved the
+  exact revised preview. Repeated approval returned the same receipt and the draft table
+  contained one row.
+- Risky job `sample-job-002` received a risk score of 0.95 and was skipped before
+  pricing or any model call. A separately rejected suitable bid saved zero rows.
+- Conversation offered 10:00–10:30 and 15:00–15:30 PKT from Workspace MCP on 1 December
+  2026 and saved one synthetic reply draft after approval. Both approved workflow saves
+  spent zero Connects.
+
+The captured trace is `evals/results/local_workflow_demo.json`. The offline
+`tests/integration/test_workflows.py` suite also simulates an exception just after the
+draft store commits. Reopening the graph resumes only the approved save and returns the
+original receipt. This is separate from the real MCP and hosted demo.
+
+### Questions for the viva
+
+- Why is a reducer required for `trace`? All three nodes update it in the same
+  superstep. Separate hand-off fields have one writer each. The token reducer adds provider
+  counts across revision calls.
+- How do the threads recover? `AsyncSqliteSaver` persists node boundaries and the pending
+  task. `Command(resume=...)` returns the human decision within the original interrupted
+  node. Save uses a stable idempotency key so replay can reuse the original receipt.
+- Why is edited text reviewed again? Editing changes the payload being approved. It goes
+  through verification and Compliance, then produces a fresh interrupt ID and preview.
+- Which calls require a model? The bid Writer and claim judge. Analyst, risk rules, fit
+  scoring, pricing, Critic, Compliance and initial liaison templates are deterministic.
+- What remains for grading? Postgres, persisted style/outcome memory, watch routing,
+  scheduled Scout, failed-node recovery, official simulator integration, and the
+  comparative single-agent study. The local trace is an execution record rather than
+  long-term memory.
+
 ### Questions for the viva
 
 - Why can character and word windows break a claim across chunks? Show overlapping spans and

@@ -15,3 +15,4 @@ evals/results/*
 !evals/results/.gitkeep
 !evals/results/synthetic_rag.json
 !evals/results/synthetic_claim_probe.json
+!evals/results/local_workflow_demo.json

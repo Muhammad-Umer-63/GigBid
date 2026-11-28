@@ -39,14 +39,64 @@ The demo obtains one job and its portfolio evidence, retrieves the MCP screening
 and passes those inputs to the configured chat model. A Pydantic response schema defines
 the draft fields. The demo checks that the listed IDs exist in returned evidence and appear
 in the cover letter. Phase B now checks the proposed text against retrieved evidence and
-filters unsupported sentences before showing a Marketplace `dry_run` preview. Multi-agent
-decision logic is planned for Phase C.
+filters unsupported sentences before showing a Marketplace `dry_run` preview.
 
-## Planned graph and application boundaries
+## Phase C bid graph
 
-The bid graph will join parallel job, risk and fit analyses before pricing and proposal
-drafting. The conversation graph will handle client replies and interview suggestions. Each
-will pause at a human approval interrupt before a marketplace write. The approval state
-will be checkpointed in Postgres, distinct from audit traces and promoted memory. FastAPI
-currently serves the health route. Graph streaming, worker orchestration and the web UI
-remain open.
+```mermaid
+flowchart LR
+    Scout --> Analyst & Risk & Fit
+    Analyst & Risk & Fit --> Decision
+    Decision -->|skip| End([End])
+    Decision -->|bid| Pricing
+    Pricing -->|infeasible| End
+    Pricing -->|feasible| Writer
+    Writer --> Verify --> Critic
+    Critic -->|up to two revisions| Writer
+    Critic -->|approved by critic| Compliance
+    Critic -->|limit or budget| Block([Needs attention])
+    Compliance -->|blocked| Block
+    Compliance -->|passed| Preview --> Interrupt
+    Interrupt -->|reject| End
+    Interrupt -->|edit then recheck| Verify
+    Interrupt -->|approve| Save[Save local draft] --> End
+```
+
+`build_bid_graph()` uses LangGraph `Send` for the three-way fan-out and one barrier
+edge for the join. The parallel nodes write separate Pydantic hand-offs as JSON
+dictionaries. The `trace` reducer concatenates updates from all branches. The
+`llm_tokens` reducer sums provider usage from Writer and Claim Verifier. Scout reads
+Marketplace MCP and Fit reads Portfolio MCP using their own tool allowlists. Analyst,
+risk matching, pricing, Critic and Compliance use deterministic rules. Risk also queries
+the client history tool when a job supplies a client ID. Writer and claim assessment
+use the configured Groq roles. The current pricing method uses the job's quoted USD
+range and local Connects balance.
+
+## Phase C conversation graph
+
+`build_conversation_graph()` starts with `liaise()`. It reads the synthetic marketplace
+history, classifies the user-supplied incoming message and uses actual Workspace MCP
+mock slots to offer interview times. Other intents use short grounded response templates.
+Compliance and preview run before the interrupt. An edit returns to claim verification
+and Compliance before another review. An approval saves a local message draft.
+
+## Checkpoints and runtime boundary
+
+`agent/workflows.py:WorkflowService` exposes async `start_bid()`,
+`start_conversation()`, `get_run()`, `resume()`, and `history()`. This is the Phase D
+integration boundary. The service namespaces thread IDs by graph kind. SQLite stores
+LangGraph checkpoints synchronously, including which task is waiting. The review node
+calls `interrupt()`. `resume()` supplies `Command(resume=...)` on the same thread.
+The pending interrupt ID can tie a review action to the exact preview after an edit.
+
+The privileged local save node uses the payload shown in the approved preview and a
+stable key derived from the thread ID. This lets the local draft SQLite store return
+the same receipt if execution resumes after a write. The checkpoint database and the
+draft database serve separate purposes. The checkpoint's node-event list is a local
+execution trace. Production tracing and long-term style/outcome memory are pending.
+
+The assignment specifies Postgres for checkpoints. This local implementation uses
+`AsyncSqliteSaver` because no Postgres instance was available on the default local
+port. Concurrent review requests are serialized within one service process. Multi-worker
+coordination, tenant isolation, recovery for failed reads/model calls, API streaming and
+web review controls remain open. [LangGraph persistence guide](https://docs.langchain.com/oss/python/langgraph/persistence)
