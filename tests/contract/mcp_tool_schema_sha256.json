@@ -1,0 +1,21 @@
+{
+  "marketplace": {
+    "create_message_draft": "652e7d4e6bf41f525abb3ff5bb9e9453b0e25552c3da319c69f06ca07c492671",
+    "create_proposal_draft": "6d4dbb8d57e4ec71ca9a599fe044e21fc61ba504b5c42e5d84afc5fc810d250a",
+    "get_client_history": "7c7f68b7af97c8b084ea831b6b67b20a4f88a5cfbdaf4f5c36bcb3ef6786705c",
+    "get_connects_balance": "125f5a9a2feff88e868e0796425d0a4db0a9ac69d73eea34d022a46229ca7789",
+    "get_job": "c1888403430b83b7281a17b8b3a3d7eed3ec5b2d408308d8c67d6e18e8d382f4",
+    "list_messages": "91ccfce8927aab7dd120878681d167c681d5a44c3d689bb075a6175f276cd5fd",
+    "search_jobs": "b29fc6cfbc9ae7fe11b4eb8cdfdbfa2a157af88e8468584ad78783b8dda3f8f9"
+  },
+  "portfolio": {
+    "get_case_study": "f07ee703b651fd2838567819d537c6945c70ee1bbbf9a54bce3fd8ae466c4315",
+    "list_skills": "5b9973faa746778fb2e9f6fa195d8d6b17da6d0a168710435d615f16e31a902c",
+    "search_evidence": "2bd237d35a28bd38a3a0ee0fc2823c4046bbf3cff26f0315994f6f54f29d7ad6"
+  },
+  "workspace": {
+    "create_email_draft": "abf1683acb1393dd06375747b319bf867760ec30faa47e19702c7afd13b74534",
+    "create_interview_hold": "f89016dcb5a8cfb908bc78b7918974f9ea5811a90f65431f4edeae38cb218c3a",
+    "list_free_slots": "fb7d6e902c9785e54f8098a6aa32e7863c75364a4c41e3c06611cfd044f29ed0"
+  }
+}

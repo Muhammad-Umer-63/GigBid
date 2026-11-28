@@ -1,5 +1,5 @@
 marketplace:
-  mode: gigsim
+  mode: local_mock
   max_requests_per_minute: 20
 
 models:

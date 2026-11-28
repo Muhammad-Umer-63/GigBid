@@ -118,3 +118,73 @@ adapters and the tool granularity experiment.
   pauses a thread so a human can review it. A checkpointer persists thread state and a resume
   command continues that same thread. An idempotency key protects an external write when a worker
   retries. Explain the distinct purposes of a checkpoint, an audit trace and promoted memory.
+
+## Phase A — MCP tool layer
+
+### Demonstrate the local round trip
+
+Run these commands in PowerShell from the project root. Groq uses the existing
+`GROQ_API_KEY` from the shell or local `.env`. The demo explicitly selects
+`local_mock`, even if a copied starter `.env` still has `MARKETPLACE_MODE=gigsim`.
+
+```powershell
+.\.venv\Scripts\python.exe -m evals.runners.demo_mcp
+.\.venv\Scripts\python.exe -m evals.runners.demo_mcp --local
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m ruff check .
+```
+
+In the hosted run, `demo-1` retrieved `sample-job-001`. `demo-2` searched the writer's
+Portfolio tools for “Build a customer churn prediction baseline”, passed `k=3` and
+`freelancer_id=sample-ai-engineer`, and returned one matching item, `evidence-001`.
+`demo-3` returned two Workspace slots. The CLI loaded the portfolio prompt by MCP and
+sent the job and evidence to GPT-OSS 120B with a structured response schema. `demo-4`
+sent that draft and its evidence ID to `create_proposal_draft` with `dry_run=true`.
+The result had `status=preview`, `draft_id=null`, `connects_if_submitted=8`, and
+`connects_spent=0`. The saved transcript is `data/processed/phase_a_demo.json`.
+This is a local demonstration. It used 733 input and 1,025 output tokens as reported by
+Groq. Ollama Qwen 3B also completed the same path in explicit local mode.
+
+The Phase A suite passed 14 tests. It covers fixture behavior and model initialization,
+all 13 MCP tool contracts, resources and prompts, persisted draft conflicts and replay,
+and real stdio discovery and invocation. Ruff and `pip check` passed.
+
+The first hosted draft attributed a confusion matrix to the coursework. That claim was
+absent from the source. After a prompt adjustment, the selected run describes the confusion
+matrix as future work and correctly cites prior precision/recall reporting. It still includes
+a past-work sentence in the screening answer despite the prospective-only instruction.
+The Ollama demo also loosely links its proposed methods to the coursework. These examples
+illustrate why schema and citation ID validation are only the first two checks. Part B will
+verify the content of each claim.
+
+### Walk through the source live
+
+| Component | Exact entry points | Data flow and live change |
+|---|---|---|
+| Typed marketplace port | `agent/marketplace_port.py`, `MarketplacePort`, `ProposalDraftInput`, `MessageDraftInput`, `DraftReceipt` | Typed arguments and return models form the adapter contract and supply MCP schemas. Try blank proposal text in the contract test and watch validation reject it. |
+| Local mock adapter | `mcp_servers/marketplace/adapters/local_mock.py`, `LocalMockMarketplace.search_jobs()`, `get_job()`, `get_client_history()`, `get_connects_balance()`, `list_messages()`, `create_proposal_draft()`, `create_message_draft()` | Reads original JSON records. A preview uses the job cost and returns the exact normalized payload without saving. An explicit local save delegates to SQLite. Try a different search query or a missing job ID. |
+| Marketplace MCP | `mcp_servers/marketplace/server.py`, `build_server()` and its seven same-named tools listed in `docs/TOOLS.md` | FastMCP validates requests, invokes the adapter through the port, and returns a structured response with `mode=local_mock`. Compare the preview and the save/replay tests. |
+| Portfolio MCP | `mcp_servers/portfolio/server.py`, `build_server()`, `search_evidence()`, `get_case_study()`, `list_skills()`, `case_resource()`, `proposal_resource()`, `answer_screening_question()` | Search delegates to `mcp_servers/portfolio/tools.py:keyword_search()`. Change the fixture query or filters, then explain how supplying another function to `build_server(search=...)` preserves the MCP contract. Edit `agent/prompts/screening_question_v1.md` to see the prompt change. |
+| Workspace MCP | `mcp_servers/workspace/server.py`, `build_server()`, `day_slots()`, `list_free_slots()`, `create_interview_hold()`, `create_email_draft()` | Two synthetic PKT slots are generated per date. Holding a slot removes it from subsequent availability. In the contract test, change the idempotency key for the same slot and observe the conflict. |
+| Local draft store | `mcp_servers/local_support.py`, `read_sample()`, `LocalDraftStore.save()`, `reserved_ids()`, `_transaction()` | Transaction inserts once per tool/key and compares normalized JSON on replay. The slot uniqueness constraint keeps competing holds consistent. Point a demo client at a fresh SQLite path to see isolated state. |
+| Client and allowlists | `agent/mcp_client.py`, `build_mcp_client()`, `get_agent_tools()`, `invoke_tool()` | The client starts Python subprocesses, discovers tools, filters them and invokes a LangChain tool by name. Follow the structured MCP result into `ToolMessage.artifact`. Compare the Scout and Writer allowlists in the demo. |
+| Model configuration | `agent/settings.py`, `load_config()`, `load_prompt()`, `setting()`, `build_chat_model()` | The named role resolves to a YAML target. The hosted target reads the local key. The `--local` flag selects the configured Ollama target. Runtime failover remains for graph integration. |
+| Demonstration and contracts | `evals/runners/demo_mcp.py`, `run_demo()`, `main()`, and `tests/contract/test_mcp_contract.py:tool_contract_digest()` | The demo produces a trace and checks cited IDs. The contract test snapshots canonical input/output schema and annotation hashes retrieved through MCP. Changing a bound such as maximum `k` changes its tool's digest. |
+
+### Questions an examiner can ask
+
+- What does the MCP client learn during discovery? Tool names, argument schemas, output
+  schemas and annotations. A prompt is a reusable interaction and a resource is data with
+  a URI. A tool invokes behavior.
+- How would stdio differ from Streamable HTTP? Stdio carries protocol messages across a
+  spawned process's streams. Streamable HTTP carries them over a network endpoint and
+  needs an endpoint security design. The role allowlist limits agent affordances and does
+  not replace server-side authorization.
+- Why use SQLite for a local draft? The LangChain adapter can start different processes for
+  discovery and invocation. A Python dictionary disappears with each process. SQLite
+  carries the same key and receipt across process boundaries and arbitrates conflicting writes.
+- How does a dry run differ from idempotency? Dry run previews a payload without performing
+  the draft operation. Idempotency makes a retried save return the same result. A preview is
+  not an approval and the Phase A demo has no graph approval.
+- What shows that this is a mock? See the response's `mode`, fixture IDs, fixed balance,
+  empty message history, no submit/send tools, and the explicit unsupported-mode branch.

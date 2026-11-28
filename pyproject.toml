@@ -36,7 +36,7 @@ include = [
 ]
 
 [tool.setuptools.package-data]
-agent = ["config.yaml"]
+agent = ["config.yaml", "prompts/*.md"]
 
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "function"
