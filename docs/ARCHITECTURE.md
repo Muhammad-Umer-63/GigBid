@@ -98,5 +98,35 @@ execution trace. Production tracing and long-term style/outcome memory are pendi
 The assignment specifies Postgres for checkpoints. This local implementation uses
 `AsyncSqliteSaver` because no Postgres instance was available on the default local
 port. Concurrent review requests are serialized within one service process. Multi-worker
-coordination, tenant isolation, recovery for failed reads/model calls, API streaming and
-web review controls remain open. [LangGraph persistence guide](https://docs.langchain.com/oss/python/langgraph/persistence)
+coordination, tenant isolation and recovery for failed reads/model calls remain open.
+[LangGraph persistence guide](https://docs.langchain.com/oss/python/langgraph/persistence)
+
+## Phase D web and API boundary
+
+`apps/api/main.py:create_app()` owns one `WorkflowService` and one local event hub.
+`apps/api/routers/workspace.py` reads jobs through the Scout MCP allowlist. For
+workflow mutations it calls the same Phase C start/resume methods used in the CLI.
+`apps/api/schemas/workspace.py` validates the public response view. The approval route
+requires both the original thread UUID in the path and the exact pending interrupt ID in
+the body. An edit reuses the thread and creates a new pending interrupt.
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/jobs` and `GET /api/jobs/{job_id}` | Marketplace list and detail through MCP |
+| `POST /api/jobs/{job_id}/bids` | Start a bid on the supplied UUID |
+| `POST /api/jobs/{job_id}/conversations` | Start the liaison workflow with a supplied message |
+| `GET /api/runs/{kind}/{thread_id}` and `GET /api/runs/{kind}/{thread_id}/history` | Restore a checkpoint and inspect supersteps |
+| `POST /api/runs/{kind}/{thread_id}/approval` | Approve, edit or reject one interrupted draft |
+| `GET /api/runs/{kind}/{thread_id}/events` | Live LangGraph update notifications over SSE |
+| `GET /api/evaluations/rag` | Read measured aggregates from the synthetic results artifact |
+
+`apps/web/src/app/App.tsx` stores the selected job and thread IDs in the URL.
+`useRun()` loads durable snapshots after refresh. Start and resume pass an event callback
+to `WorkflowService._invoke()`, which drives LangGraph's `updates` stream. The SSE
+endpoint delivers node names as signals to reload the saved state. The hub can coalesce
+closely spaced signals. The full checkpoint trace retains all recorded node results.
+Polling covers missed signals or a disconnected event stream. The event hub is process-local.
+
+The React pages call the API through `apps/web/src/lib/api/client.ts`, using the TypeScript
+schema generated from FastAPI's OpenAPI endpoint. The browser receives job data, evidence,
+run state and the local preview. Model credentials remain in backend configuration.

@@ -66,3 +66,19 @@ date and time as a telephone number. The first real conversation run blocked the
 reply. Codex excluded ISO date/time spans from that rule and added a regression test covering
 both valid calendar text and contact details. The rerun reached approval and saved one local
 message draft.
+
+## Phase D
+
+Codex built the typed FastAPI routes, OpenAPI-generated TypeScript schema, React/Vite
+workspace, and browser and API tests. The web layer delegates workflow execution to
+`WorkflowService`. It reads the same measured RAG artifact as the evaluation runner.
+
+The first TypeScript build assumed that all FastAPI collections with default factories
+would appear as required fields in the generated schema. The generator treated several
+collections as optional. Codex fixed the consumers to handle missing lists and verdict
+maps and supplied the default persona in the typed bid request. The production build then
+passed with the generated types kept intact.
+
+The first mobile browser check found that the evaluation table widened the page to
+544 pixels on a 390-pixel viewport. Codex changed the narrow-screen grid to allow the
+workspace to shrink. The table keeps horizontal scrolling inside its own container.

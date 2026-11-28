@@ -1,6 +1,6 @@
 # Assignment Requirement Tracker
 
-Updated after Phase C. **Implemented** means a working implementation was exercised.
+Updated after Phase D. **Implemented** means a working implementation was exercised.
 **Partial** means some behavior was exercised and the listed work remains.
 **Pending** identifies work without a working implementation yet.
 
@@ -41,7 +41,7 @@ and labeled dev set are absent. Current fixture results are local demonstrations
 | C1. Parallel bid graph and conversation graph | Partial | `agent/graphs/bid_graph.py`, `agent/graphs/conversation_graph.py`, `agent/nodes/` | Real SQLite checkpoint history shows Analyst, Risk and Fit in one superstep. Suitable and risky bid paths and interview liaison ran through real MCP. | Scout runs by selected job ID. Scheduled saved-search scouting, watch state, auto-ingested client messages and pipeline updates remain open. |
 | C2–C3. Typed state, reducers, hand-offs, trace and memory separation | Partial | `agent/state.py`, `agent/handoffs.py`, `agent/agent_services.py` | Parallel trace and token updates are reduced. Pydantic hand-offs and node outcomes captured in local workflow trace. | Promoted style and outcome stores, explicit durable memory and production trace |
 | C4. Bounded critic loop, compliance and budgets | Partial | `agent/nodes/critic.py`, `agent/nodes/compliance.py`, `agent/graphs/bid_graph.py`, `agent/config.yaml` | Hosted bid revised once. Tests force two revisions and verify terminal needs-attention. Contacts and guarantees are rule-checked. | Illustrative policy subset, budget checks use reported tokens after model calls, and the recursion limit raises a graph error. Official policy and calibration remain open. |
-| C5. Interrupt approvals for proposals, messages and Connects | Partial | `agent/nodes/approval.py`, both graphs, `agent/workflows.py` | Separate CLI processes edited and approved the original thread. Edit rechecked claims and issued a fresh interrupt. Rejection saved zero drafts. Approved bid and reply each saved one local draft and spent zero Connects. | Web approval, tenant authorization, external simulator actions, and style edit promotion |
+| C5. Interrupt approvals for proposals, messages and Connects | Partial | `agent/nodes/approval.py`, both graphs, `agent/workflows.py`, `apps/api/routers/workspace.py`, `apps/web/src/components/RunPanel.tsx` | CLI and browser can restore the original thread, review and save its exact preview. API tests verify edited drafts issue fresh interrupts and stale IDs return 409. Real saves are local and spend zero Connects. | Tenant authorization, external simulator actions, and style edit promotion |
 | C6–C7. Durability, replay, failure handling and recovery | Partial | `agent/workflows.py`, `tests/integration/test_workflows.py`, `mcp_servers/local_support.py` | SQLite restart/resume, stable draft receipts, checkpoint history and injected post-write failure/recovery test. | Assignment Postgres backend, multi-worker exclusion, failed-read/model recovery, dead-letter and official GigSim failure handling |
 | R&D C. Single ReAct vs supervisor vs hand-built graph on 50 jobs | Pending | Planned `evals/runners/` | None | Metrics, outcome comparison, rendered graphs and trace links for required scenarios |
 
@@ -49,19 +49,19 @@ and labeled dev set are absent. Current fixture results are local demonstrations
 
 | Requirement | Status | Source | Verification | Remaining limitations |
 |---|---|---|---|---|
-| FastAPI and TypeScript UI foundation | Partial | `apps/api/main.py`, `apps/web/README.md` | Live health request returned HTTP 200 in Phase 0 | Real API routes, web application, OpenAPI-generated TypeScript client |
+| FastAPI and TypeScript UI foundation | Implemented | `apps/api/main.py`, `apps/api/routers/workspace.py`, `apps/api/schemas/workspace.py`, `apps/web/src/lib/api/` | FastAPI and Vite served the workspace. Generated TypeScript schema and production build passed. | Loopback, single-user demo configuration |
 | Sign-in/onboarding | Pending | Planned `apps/api/auth/`, `apps/web/src/app/` | None | Multi-user auth, personas, connections, portfolio upload, rates, filters and budgets |
-| Inbox, job detail and proposal studio | Pending | Planned `apps/web/src/app/` and `apps/web/src/components/` | MCP JSON preview exists | Fit-ranked inbox, risk and price, evidence matrix and hover, edit/regenerate, approve/reject and dry-run display |
-| Pipeline, messages, run viewer, analytics and settings | Pending | Planned `apps/web/src/app/`, `apps/api/routers/` | None | Marketplace events, approved replies and slots, trace links, analytics, autonomy and memory management |
-| Event streaming, refresh-safe approvals, responsive and accessible UI | Pending | Planned `apps/api/streaming.py`, `apps/web/` | None | SSE or WebSockets, durable UI integration, mobile/keyboard support, loading/empty/error/degraded states |
-| Playwright tests and end-to-end screen recording | Pending | Planned `apps/web/tests/e2e/` | None | Five required UI scenarios and demo from inbox to reply |
+| Inbox, job detail and proposal studio | Partial | `apps/web/src/app/App.tsx`, `apps/web/src/components/RunPanel.tsx` | Browser approval after reload, risky skip, retrieved evidence, actual risk and fit reports, and local preview | Fit-ranked inbox, requirement matrix, citation hover, per-paragraph regeneration and richer filters |
+| Pipeline, messages, run viewer, analytics and settings | Partial | `apps/web/src/app/App.tsx`, `apps/web/src/components/RunPanel.tsx`, `apps/api/routers/workspace.py` | Conversation offers actual mock interview slots. Timeline shows node events and history. Evaluation view reads the measured synthetic artifact. | Pipeline, incoming marketplace events and replies, outcome analytics, connected accounts, autonomy and memory settings |
+| Event streaming, refresh-safe approvals, responsive and accessible UI | Partial | `agent/workflows.py`, `apps/api/streaming.py`, `apps/web/src/app/useRun.ts`, `apps/web/src/styles.css` | SSE publishes real LangGraph update notifications. REST snapshots restore approval and receipts. Browser mobile and pending refresh scenarios cover the local workspace. | Full accessibility and degraded-mode validation, shared event fan-out across workers |
+| Playwright tests and end-to-end screen recording | Partial | `apps/web/tests/e2e/workspace.spec.ts` | Five Chrome tests passed against real local services. They cover approval, refresh, skip, conversation edit/reject, SSE and measured RAG data. | Required onboarding and degraded-mode scenarios, and recording from inbox to marketplace reply |
 
 ## Part E — Production engineering
 
 | Requirement | Status | Source | Verification | Remaining limitations |
 |---|---|---|---|---|
 | E1. Redis worker, schedules and idempotent processing | Pending | `worker/README.md` is a scaffold | SQLite local-draft retries tested independently | Worker, saved search schedules, durable work and run deduplication |
-| E2. CI, smoke evaluation and gates | Partial | `.github/workflows/ci.yml`, `Makefile`, `tests/` | Unit, contract, local integration and Ruff pass locally | GitHub run, Playwright, reproducible measured results, 30-job smoke evaluation and thresholds |
+| E2. CI, smoke evaluation and gates | Partial | `.github/workflows/ci.yml`, `Makefile`, `tests/`, `apps/web/tests/e2e/` | Local Python and Playwright suites passed, with reproducible synthetic retrieval results. | Playwright in GitHub Actions, official 30-job smoke evaluation and gates |
 | E3. Trace propagation and node cost | Partial | `agent/state.py`, `agent/workflows.py`, `evals/results/local_workflow_demo.json` | CLI captured real graph node transitions and hosted token usage. | Tracing backend, shared end-to-end trace IDs, audit correlation and dollar cost |
 | E4. Injection, PII, encrypted OAuth and tenant isolation | Pending | Prompt groundwork in `agent/prompts/` | Hosted output manually reviewed | Measured injection resistance, redaction, encrypted tokens and per-tenant queries |
 | E5. Declare and measure p95 latency and cost budgets | Pending | Planned `evals/runners/`, `docs/RUNBOOK.md` | One model call yielded token counts | Budget declarations, measured workload results and optimization |

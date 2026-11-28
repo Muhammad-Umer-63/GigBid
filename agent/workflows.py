@@ -2,6 +2,7 @@
 
 import asyncio
 from collections import defaultdict
+from collections.abc import Callable
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
@@ -21,6 +22,7 @@ from agent.settings import PROJECT_ROOT, load_config
 from agent.state import JSON
 
 WorkflowKind = Literal["bid", "conversation"]
+StepListener = Callable[[str], None]
 GRAPH_BUILDERS = {"bid": build_bid_graph, "conversation": build_conversation_graph}
 DEFAULT_DB = PROJECT_ROOT / "data" / "processed" / "graph_checkpoints.sqlite3"
 
@@ -67,40 +69,54 @@ class WorkflowService:
             next_nodes=snapshot.next,
         )
 
-    async def _start(self, kind: WorkflowKind, thread_id: str, state: JSON) -> WorkflowRun:
+    async def _invoke(self, graph, input_value, config, on_step: StepListener | None) -> None:
+        if on_step is None:
+            await graph.ainvoke(input_value, config, durability="sync")
+            return
+        async for update in graph.astream(input_value, config, durability="sync", stream_mode="updates"):
+            for node in update:
+                on_step(node)
+
+    async def _start(
+        self, kind: WorkflowKind, thread_id: str, state: JSON, on_step: StepListener | None,
+    ) -> WorkflowRun:
         thread_id = TypeAdapter(Identifier).validate_python(thread_id)
         config = self._config(kind, thread_id)
         async with self._locks[kind, thread_id], self._graph(kind) as graph:
             snapshot = await graph.aget_state(config)
             if snapshot.values:
                 raise ValueError(f"{kind} thread {thread_id!r} already exists. Use get_run or resume.")
-            await graph.ainvoke({"thread_id": thread_id, "status": "running", **state}, config, durability="sync")
+            await self._invoke(graph, {"thread_id": thread_id, "status": "running", **state}, config, on_step)
             return self._result(kind, thread_id, await graph.aget_state(config))
 
     async def start_bid(
         self, thread_id: str, job_id: str, *, freelancer_id: str = "sample-ai-engineer",
+        on_step: StepListener | None = None,
     ) -> WorkflowRun:
         return await self._start("bid", thread_id, {
             "job_id": TypeAdapter(Identifier).validate_python(job_id),
             "freelancer_id": TypeAdapter(Identifier).validate_python(freelancer_id),
             "revisions": 0,
-        })
+        }, on_step)
 
     async def start_conversation(
         self, thread_id: str, job_id: str, message: str, *, day: date | None = None,
+        on_step: StepListener | None = None,
     ) -> WorkflowRun:
         return await self._start("conversation", thread_id, {
             "job_id": TypeAdapter(Identifier).validate_python(job_id),
             "incoming_message": TypeAdapter(DraftText).validate_python(message),
             "interview_day": (day or date.today()).isoformat(),
-        })
+        }, on_step)
 
     async def get_run(self, kind: WorkflowKind, thread_id: str) -> WorkflowRun:
         config = self._config(kind, thread_id)
         async with self._graph(kind) as graph:
             return self._result(kind, thread_id, await graph.aget_state(config))
 
-    async def resume(self, kind: WorkflowKind, thread_id: str, approval: ApprovalInput) -> WorkflowRun:
+    async def resume(
+        self, kind: WorkflowKind, thread_id: str, approval: ApprovalInput, *, on_step: StepListener | None = None,
+    ) -> WorkflowRun:
         thread_id = TypeAdapter(Identifier).validate_python(thread_id)
         config = self._config(kind, thread_id)
         async with self._locks[kind, thread_id], self._graph(kind) as graph:
@@ -121,7 +137,7 @@ class WorkflowService:
                 input_value = Command(resume=approval.model_copy(
                     update={"interrupt_id": interrupt_id},
                 ).model_dump())
-            await graph.ainvoke(input_value, config, durability="sync")
+            await self._invoke(graph, input_value, config, on_step)
             return self._result(kind, thread_id, await graph.aget_state(config))
 
     async def history(self, kind: WorkflowKind, thread_id: str) -> list[JSON]:

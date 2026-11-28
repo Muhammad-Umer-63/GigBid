@@ -1,10 +1,21 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="GigBid Student API", version="0.1.0")
+from agent.workflows import WorkflowService
+from apps.api.routers.workspace import router
+from apps.api.streaming import RunEvents
 
-@app.get("/health")
-async def health():
-    return {"status": "ok", "service": "gigbid-api"}
 
-# TODO: Add typed routers, auth, jobs, proposals, approvals, messages, runs and analytics.
-# TODO: Add SSE or WebSocket streaming from LangGraph.
+def create_app(workflows: WorkflowService | None = None) -> FastAPI:
+    application = FastAPI(title="GigBid API", version="0.1.0")
+    application.state.workflows = workflows if workflows is not None else WorkflowService()
+    application.state.run_events = RunEvents()
+    application.include_router(router)
+
+    @application.get("/health")
+    async def health():
+        return {"status": "ok", "service": "gigbid-api"}
+
+    return application
+
+
+app = create_app()

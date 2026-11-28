@@ -31,6 +31,8 @@ class FixtureServices:
         self.fail_after_save = fail_after_save
 
     async def read(self, role, tool, args, *, call_id):
+        if tool == "search_jobs":
+            return {"jobs": [job.model_dump() for job in await self.marketplace.search_jobs(args["query"])]}
         if tool == "get_job":
             return {"job": (await self.marketplace.get_job(args["job_id"])).model_dump()}
         if tool == "search_evidence":

@@ -334,6 +334,47 @@ original receipt. This is separate from the real MCP and hosted demo.
   comparative single-agent study. The local trace is an execution record rather than
   long-term memory.
 
+## Phase D — Web application and API
+
+Start the FastAPI and Vite terminals using the commands in [RUNBOOK.md](RUNBOOK.md).
+Open [the workspace](http://127.0.0.1:5173/) and [FastAPI's OpenAPI UI](http://127.0.0.1:8000/docs).
+The banner should say `local_mock`.
+
+| Component | Exact source | What to demonstrate |
+|---|---|---|
+| FastAPI application | `apps/api/main.py:create_app()` | It owns one `WorkflowService` and one event hub. The routes validate HTTP input and delegate execution. The web app and the CLI call the same workflow layer. |
+| Jobs and run routes | `apps/api/routers/workspace.py:list_jobs()`, `get_job()`, `start_bid()`, `start_conversation()`, `get_run()`, `get_history()`, `review_run()` | Jobs come from Marketplace MCP. Inspect the POST and GET for a bid in browser Network. Pydantic models in `apps/api/schemas/workspace.py` shape responses. An old interrupt ID returns 409. |
+| Live progress | `agent/workflows.py:WorkflowService._invoke()`, `apps/api/streaming.py:RunEvents.stream()`, `apps/api/routers/workspace.py:stream_run()`, `apps/web/src/app/useRun.ts:useRun()` | The graph emits node names through LangGraph's updates stream. SSE relays notifications. The client fetches the latest durable checkpoint and has a polling fallback. |
+| Workspace | `apps/web/src/app/App.tsx:App()`, `Assessments()`, `PortfolioEvidence()`, `Evaluation()` | Show actual fit, risk, retrieved evidence, interview slots, and the measured RAG report. The URL carries the selected job and thread UUID. |
+| Timeline and review | `apps/web/src/components/RunPanel.tsx:Timeline()`, `Studio()` | Load checkpoint history to show the parallel steps. Modify a draft, let the graph recheck it, and compare the old and new interrupt IDs. |
+| Type generation | `apps/web/src/lib/api/schema.d.ts`, `apps/web/src/lib/api/client.ts` | Run `npm.cmd --prefix apps/web run gen:api` against the local OpenAPI endpoint. The browser has typed endpoints without model credentials. |
+
+### Browser walkthrough
+
+1. From **Job inbox**, select the churn prediction job and choose **Analyze job**.
+2. When **Awaiting approval** appears, show the risk, fit, price, and retrieved evidence.
+   Refresh this URL and point out the same pending draft. Load checkpoint history.
+3. Choose **Approve local draft**. Show the receipt with **No Connects spent**. Refresh
+   again and inspect the saved draft.
+4. Analyze the unpaid production dashboard. It should show **Skipped** with the
+   risk flags and have no proposal studio.
+5. Open **Conversations**, enter an interview request, select a date, and analyze.
+   Review the suggested reply, edit or reject it, and inspect the resulting status.
+6. Open **RAG evaluation**. Compare the values with `evals/results/synthetic_rag.json`.
+
+FastAPI is the framework. REST describes the resource paths and HTTP methods above.
+SSE is the one-way notification transport. SQLite is what restores approval after a
+refresh, even if a browser missed every notification. The current demo is loopback-only
+and has no application login or tenant isolation. The fuller UI pages and deployment
+remain open in the requirement tracker.
+
+The final check passed 35 Python tests and five Chrome Playwright tests. Chrome resumed
+an interrupted bid after reload, approved the same thread, and recovered the saved
+receipt on a second reload. It also observed Scout and Decision SSE events from a real
+graph run and verified the RAG view at 390 pixels. TypeScript checking and the Vite
+production build passed. The production preview on port 4173 served the built page
+with HTTP 200, and its API proxy listed both mock jobs.
+
 ### Questions for the viva
 
 - Why can character and word windows break a claim across chunks? Show overlapping spans and

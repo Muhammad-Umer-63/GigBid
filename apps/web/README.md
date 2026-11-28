@@ -1,4 +1,7 @@
-Create the required React or Next.js + TypeScript application here.
-Required screens include onboarding, job inbox/detail, proposal studio, pipeline,
-messages, agent run viewer, analytics and settings. Stream progress and preserve pending
-approvals across refreshes. Streamlit and Gradio are not accepted for this assignment.
+# GigBid React workspace
+
+The Vite app provides the local job inbox, proposal studio, run timeline, conversation review,
+and measured RAG results. It proxies `/api` to the FastAPI service on port 8000.
+
+See [the Windows runbook](../../docs/RUNBOOK.md) for startup, generated client types, and
+browser verification.
