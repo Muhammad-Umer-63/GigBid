@@ -1,0 +1,413 @@
+[
+  {
+    "evidence_id": "syn-fastapi",
+    "freelancer_id": "synthetic-rag-web",
+    "type": "readme",
+    "title": "Northstar tenant API",
+    "skills": [
+      "FastAPI",
+      "Postgres",
+      "OAuth2",
+      "pytest"
+    ],
+    "summary": "Implemented a FastAPI REST API with per-tenant isolation in Postgres, OAuth2 access tokens and contract tests for inventory routes.",
+    "project": "Northstar tenant API",
+    "client_industry": "Retail",
+    "outcome": "deployed demo",
+    "date": "2026-03-01",
+    "source": "synthetic fixture · data/synthetic_rag/northstar.md",
+    "path": "northstar.md"
+  },
+  {
+    "evidence_id": "syn-django",
+    "freelancer_id": "synthetic-rag-web",
+    "type": "case_study",
+    "title": "Django wholesale accounts",
+    "skills": [
+      "Django",
+      "Postgres"
+    ],
+    "summary": "Built a Django administration workflow for wholesale accounts with Postgres persistence and role-based permissions. Login used Django sessions and did not integrate OAuth2.",
+    "project": "Django wholesale accounts",
+    "client_industry": "Retail",
+    "outcome": "prototype",
+    "date": "2026-03-02",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-django"
+  },
+  {
+    "evidence_id": "syn-celery",
+    "freelancer_id": "synthetic-rag-web",
+    "type": "code",
+    "title": "Parcel dispatch queue",
+    "skills": [
+      "Celery",
+      "Redis",
+      "Python"
+    ],
+    "summary": "Implemented a Celery worker on Redis for delayed parcel notifications, with exponential retry and idempotency keys for delivery replays.",
+    "project": "Parcel dispatch queue",
+    "client_industry": "Logistics",
+    "outcome": "synthetic deployment",
+    "date": "2026-03-03",
+    "source": "synthetic fixture · data/synthetic_rag/parcel_queue.py",
+    "path": "parcel_queue.py"
+  },
+  {
+    "evidence_id": "syn-arq",
+    "freelancer_id": "synthetic-rag-web",
+    "type": "case_study",
+    "title": "Reminder workers on Arq",
+    "skills": [
+      "Arq",
+      "Redis",
+      "Python"
+    ],
+    "summary": "Designed an Arq background worker with Redis for appointment reminders. A per-reminder dispatch key prevented duplicate messages after repeated jobs.",
+    "project": "Reminder workers on Arq",
+    "client_industry": "Healthcare scheduling",
+    "outcome": "prototype",
+    "date": "2026-03-04",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-arq"
+  },
+  {
+    "evidence_id": "syn-react",
+    "freelancer_id": "synthetic-rag-web",
+    "type": "review",
+    "title": "Accessible seller dashboard review",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Playwright"
+    ],
+    "summary": "Reviewed a React TypeScript inventory dashboard on mobile and keyboard. Playwright covered seller onboarding and approval dialogs. Keyboard focus returned to the trigger after closing a modal.",
+    "project": "Accessible seller dashboard review",
+    "client_industry": "Retail",
+    "outcome": "positive synthetic review",
+    "date": "2026-03-05",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-react"
+  },
+  {
+    "evidence_id": "syn-sse",
+    "freelancer_id": "synthetic-rag-web",
+    "type": "case_study",
+    "title": "Streaming ETL status page",
+    "skills": [
+      "FastAPI",
+      "SSE",
+      "React"
+    ],
+    "summary": "Used FastAPI Server-Sent Events to push job progress to a React UI. Implemented Last-Event-ID reconnection and terminal failed-job states.",
+    "project": "Streaming ETL status page",
+    "client_industry": "Logistics",
+    "outcome": "prototype",
+    "date": "2026-03-06",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-sse"
+  },
+  {
+    "evidence_id": "syn-vector",
+    "freelancer_id": "synthetic-rag-ai",
+    "type": "case_study",
+    "title": "Helpdesk dense and lexical evidence search",
+    "skills": [
+      "BM25",
+      "FAISS",
+      "RRF",
+      "retrieval"
+    ],
+    "summary": "Combined BM25 exact error-code matching with FAISS semantic vector search using reciprocal rank fusion. Compared recall and reciprocal rank against support-ticket relevance labels.",
+    "project": "Helpdesk dense and lexical evidence search",
+    "client_industry": "Customer support",
+    "outcome": "synthetic benchmark",
+    "date": "2026-03-07",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-vector"
+  },
+  {
+    "evidence_id": "syn-qdrant",
+    "freelancer_id": "synthetic-rag-ai",
+    "type": "readme",
+    "title": "Qdrant product FAQ retrieval",
+    "skills": [
+      "Qdrant",
+      "Python",
+      "cosine similarity"
+    ],
+    "summary": "Indexed product FAQ passages in Qdrant, embedded shopper queries, and ranked documents by cosine similarity. Added metadata filters for language and catalog section. Retrieval was dense only.",
+    "project": "Qdrant product FAQ retrieval",
+    "client_industry": "Retail",
+    "outcome": "prototype",
+    "date": "2026-03-08",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-qdrant"
+  },
+  {
+    "evidence_id": "syn-rerank",
+    "freelancer_id": "synthetic-rag-ai",
+    "type": "case_study",
+    "title": "Joint passage reranker",
+    "skills": [
+      "MiniLM",
+      "ONNX",
+      "cross-encoder"
+    ],
+    "summary": "Reran a candidate search through a MiniLM cross-encoder in ONNX Runtime, jointly scoring the query and each passage and comparing nDCG against dense top-k.",
+    "project": "Joint passage reranker",
+    "client_industry": "Customer support",
+    "outcome": "synthetic benchmark",
+    "date": "2026-04-09",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-rerank"
+  },
+  {
+    "evidence_id": "syn-claims",
+    "freelancer_id": "synthetic-rag-ai",
+    "type": "proposal",
+    "title": "Evidence-grounded tender assistant proposal",
+    "skills": [
+      "RAG",
+      "claim verification"
+    ],
+    "summary": "Proposed checking each draft's past-experience assertion against quoted portfolio evidence and removing unsupported claims. A review stage would display citations alongside the proposal.",
+    "project": "Evidence-grounded tender assistant proposal",
+    "client_industry": "Professional services",
+    "outcome": "replied (synthetic)",
+    "date": "2026-04-10",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-claims"
+  },
+  {
+    "evidence_id": "syn-timeseries",
+    "freelancer_id": "synthetic-rag-ai",
+    "type": "case_study",
+    "title": "Demand nowcasting experiment",
+    "skills": [
+      "Python",
+      "XGBoost",
+      "forecasting"
+    ],
+    "summary": "Forecasted weekly store demand with lagged features and rolling-origin validation. Compared XGBoost with a seasonal naive baseline and tracked mean absolute error.",
+    "project": "Demand nowcasting experiment",
+    "client_industry": "Retail",
+    "outcome": "coursework",
+    "date": "2026-04-11",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-timeseries"
+  },
+  {
+    "evidence_id": "syn-ocr",
+    "freelancer_id": "synthetic-rag-ai",
+    "type": "case_study",
+    "title": "Invoices from scanned PDFs",
+    "skills": [
+      "Tesseract",
+      "OCR",
+      "Python"
+    ],
+    "summary": "Extracted invoice numbers and totals from scanned PDF pages with Tesseract. Added rotation correction and manually checked low-confidence fields.",
+    "project": "Invoices from scanned PDFs",
+    "client_industry": "Accounting",
+    "outcome": "prototype",
+    "date": "2026-04-12",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-ocr"
+  },
+  {
+    "evidence_id": "syn-fraud",
+    "freelancer_id": "synthetic-rag-ai",
+    "type": "case_study",
+    "title": "Rare-event card payment screening",
+    "skills": [
+      "scikit-learn",
+      "PR-AUC",
+      "classification"
+    ],
+    "summary": "Evaluated rare fraudulent payment classification using stratified splits, a confusion matrix, minority-class precision and recall, and precision-recall area under the curve.",
+    "project": "Rare-event card payment screening",
+    "client_industry": "Payments",
+    "outcome": "coursework",
+    "date": "2026-04-13",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-fraud"
+  },
+  {
+    "evidence_id": "syn-dbt",
+    "freelancer_id": "synthetic-rag-data",
+    "type": "case_study",
+    "title": "Warehouse dbt contracts",
+    "skills": [
+      "dbt",
+      "BigQuery",
+      "SQL"
+    ],
+    "summary": "Built incremental dbt models on BigQuery with unique, not-null and accepted-values data tests. Added source-freshness rules and reconciled multi-currency order totals.",
+    "project": "Warehouse dbt contracts",
+    "client_industry": "E-commerce",
+    "outcome": "synthetic deployment",
+    "date": "2026-04-14",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-dbt"
+  },
+  {
+    "evidence_id": "syn-airflow",
+    "freelancer_id": "synthetic-rag-data",
+    "type": "readme",
+    "title": "Airflow ingestion health",
+    "skills": [
+      "Airflow",
+      "BigQuery",
+      "Python"
+    ],
+    "summary": "Used Airflow DAGs to ingest parcel feed files into BigQuery nightly. Tasks emitted alerts for late files and used explicit backfill dates.",
+    "project": "Airflow ingestion health",
+    "client_industry": "Logistics",
+    "outcome": "prototype",
+    "date": "2026-04-15",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-airflow"
+  },
+  {
+    "evidence_id": "syn-powerbi",
+    "freelancer_id": "synthetic-rag-data",
+    "type": "case_study",
+    "title": "Revenue model in Power BI",
+    "skills": [
+      "Power BI",
+      "DAX",
+      "SQL"
+    ],
+    "summary": "Created a Power BI subscription revenue dashboard with DAX measures for monthly recurring revenue and churn. A star schema separated calendar, customers and recurring invoices.",
+    "project": "Revenue model in Power BI",
+    "client_industry": "Subscription services",
+    "outcome": "prototype",
+    "date": "2026-04-16",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-powerbi"
+  },
+  {
+    "evidence_id": "syn-tableau",
+    "freelancer_id": "synthetic-rag-data",
+    "type": "review",
+    "title": "Warehouse operations dashboard",
+    "skills": [
+      "Tableau",
+      "SQL"
+    ],
+    "summary": "Published a Tableau dashboard showing delivery exceptions and regional warehouse throughput. Added date and carrier filters backed by SQL views.",
+    "project": "Warehouse operations dashboard",
+    "client_industry": "Logistics",
+    "outcome": "positive synthetic review",
+    "date": "2026-05-17",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-tableau"
+  },
+  {
+    "evidence_id": "syn-experiments",
+    "freelancer_id": "synthetic-rag-data",
+    "type": "case_study",
+    "title": "Checkout experiments and conversion",
+    "skills": [
+      "A/B testing",
+      "SQL",
+      "statistics"
+    ],
+    "summary": "Analyzed a randomized checkout A/B test. Detected sample ratio mismatch and reported conversion lift with a confidence interval under the assignment's power assumptions.",
+    "project": "Checkout experiments and conversion",
+    "client_industry": "E-commerce",
+    "outcome": "coursework",
+    "date": "2026-05-18",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-experiments"
+  },
+  {
+    "evidence_id": "syn-retention",
+    "freelancer_id": "synthetic-rag-data",
+    "type": "case_study",
+    "title": "Customer cohort retention",
+    "skills": [
+      "SQL",
+      "pandas",
+      "cohort analysis"
+    ],
+    "summary": "Used SQL window functions and pandas to build a month-by-month cohort retention matrix, including subscription reactivation and missing observation windows.",
+    "project": "Customer cohort retention",
+    "client_industry": "Subscription services",
+    "outcome": "prototype",
+    "date": "2026-05-19",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-retention"
+  },
+  {
+    "evidence_id": "syn-cv",
+    "freelancer_id": "synthetic-rag-web",
+    "type": "cv",
+    "title": "Synthetic full-stack developer CV",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Python",
+      "SQL"
+    ],
+    "summary": "Summarizes frontend accessibility and backend REST coursework for the fictional full-stack persona.",
+    "project": "Synthetic full-stack developer CV",
+    "client_industry": "Multiple",
+    "outcome": "synthetic CV",
+    "date": "2026-05-20",
+    "source": "synthetic fixture · data/synthetic_rag/web_cv.txt",
+    "path": "web_cv.txt"
+  },
+  {
+    "evidence_id": "syn-reviewm",
+    "freelancer_id": "synthetic-rag-data",
+    "type": "review",
+    "title": "Monthly warehouse quality review",
+    "skills": [
+      "BigQuery",
+      "SQL",
+      "data quality"
+    ],
+    "summary": "Reviewed freshness checks, field completeness and anomaly reports for an e-commerce data warehouse. Reports were exported to CSV.",
+    "project": "Monthly warehouse quality review",
+    "client_industry": "E-commerce",
+    "outcome": "positive synthetic review",
+    "date": "2026-05-21",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-reviewm"
+  },
+  {
+    "evidence_id": "syn-jobs",
+    "freelancer_id": "synthetic-rag-web",
+    "type": "proposal",
+    "title": "Marketplace inbox UI proposal",
+    "skills": [
+      "React",
+      "SSE",
+      "TypeScript"
+    ],
+    "summary": "Proposed a React marketplace job inbox with an SSE activity timeline and a mobile evidence preview. This record describes proposed work.",
+    "project": "Marketplace inbox UI proposal",
+    "client_industry": "Freelance tools",
+    "outcome": "ignored (synthetic)",
+    "date": "2026-05-22",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-jobs"
+  },
+  {
+    "evidence_id": "syn-api",
+    "freelancer_id": "synthetic-rag-ai",
+    "type": "case_study",
+    "title": "Inference endpoint with Flask",
+    "skills": [
+      "Flask",
+      "Python",
+      "model serving"
+    ],
+    "summary": "Served a scikit-learn intent classifier behind a Flask endpoint. Measured p95 response time and logged classifier confidence. Used a single local worker.",
+    "project": "Inference endpoint with Flask",
+    "client_industry": "Customer support",
+    "outcome": "prototype",
+    "date": "2026-05-23",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-api"
+  },
+  {
+    "evidence_id": "syn-redshift",
+    "freelancer_id": "synthetic-rag-data",
+    "type": "case_study",
+    "title": "Redshift data modeling",
+    "skills": [
+      "Redshift",
+      "SQL",
+      "dimensional modeling"
+    ],
+    "summary": "Built Redshift fact tables with calendar and product dimensions, validating records with SQL constraints and row counts. Used nightly full refreshes.",
+    "project": "Redshift data modeling",
+    "client_industry": "E-commerce",
+    "outcome": "prototype",
+    "date": "2026-05-24",
+    "source": "synthetic fixture · data/synthetic_rag/portfolio.json#syn-redshift"
+  }
+]

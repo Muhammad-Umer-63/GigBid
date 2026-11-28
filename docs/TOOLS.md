@@ -12,7 +12,7 @@ Annotations are shown in the order `readOnlyHint`, `destructiveHint`, `idempoten
 
 | Tool | Server | Access | Annotations | Auth | Purpose |
 |---|---|---|---|---|---|
-| `search_evidence` | Portfolio | Read | true / false / true / false | Local stdio | Keyword rank plus optional persona, type and skill filters |
+| `search_evidence` | Portfolio | Read | true / false / true / false | Local stdio | Configured RAG rank, with optional persona, type and skill filters |
 | `get_case_study` | Portfolio | Read | true / false / true / false | Local stdio | Read a case study by evidence ID |
 | `list_skills` | Portfolio | Read | true / false / true / false | Local stdio | Unique skills represented by evidence |
 | `search_jobs` | Marketplace | Read | true / false / true / false | Local stdio | Search synthetic job titles, descriptions and skills |
@@ -27,8 +27,8 @@ Annotations are shown in the order `readOnlyHint`, `destructiveHint`, `idempoten
 | `create_email_draft` | Workspace | Local write | false / false / true / false | Local stdio | Preview or save a local email draft |
 
 The `portfolio://case/{id}` and `portfolio://proposal/{id}` resource templates return full
-JSON items when a matching record exists. The starter has a case-study record. It has no
-proposal records. The `answer_screening_question` prompt gives a host reusable grounding and
+JSON items when a matching record exists. Phase B adds synthetic proposals to the starter
+case-study corpus. The `answer_screening_question` prompt gives a host reusable grounding and
 citation instructions. The caller supplies evidence from the tools.
 
 Every draft/hold tool defaults to `dry_run=true`. A preview returns the normalized payload
@@ -48,7 +48,8 @@ allowlists. The demonstration invokes the draft preview explicitly as the CLI op
 The official GigSim service and API contract are missing from the workspace. Implementing
 its adapter, `submit_proposal` and `send_message` in the simulator, HTTP bearer auth,
 per-user rate limits and a redacted append-only audit log remains open. The local tool client
-has a 10-second MCP response timeout. Bounded retries, backoff and queue/recovery UI remain open.
+has a 10-second MCP response timeout for Marketplace and Workspace and 45 seconds for Portfolio
+to cover cold embedding initialization. Bounded retries, backoff and queue/recovery UI remain open.
 
 - **Official Upwork MCP, planned.** Use the marketplace operator's sanctioned integration for OAuth and platform-side confirmation.
 - **GitHub MCP, planned.** Use GitHub's published integration for scoped access to portfolio repositories.

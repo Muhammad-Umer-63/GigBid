@@ -24,6 +24,7 @@ models:
         fit_matcher: fast_chat
         pricing: fast_chat
         writer: draft_chat
+        claim_verifier: fast_chat
         critic: draft_chat
         compliance: fast_chat
         client_liaison: draft_chat
@@ -32,7 +33,19 @@ models:
     provider: ollama
     model: nomic-embed-text
     base_url: http://127.0.0.1:11434
-  reranker: bge-reranker-v2-m3
+
+rag:
+  variant: v2
+  chunk_words: 80
+  overlap_words: 15
+  mmr: false
+  mmr_relevance_weight: 0.65
+  correction_threshold: 0.0
+  reranker:
+    model: cross-encoder/ms-marco-MiniLM-L6-v2
+    revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a
+    onnx: onnx/model_quint8_avx2.onnx
+    candidates: 12
 
 budgets:
   max_graph_steps: 30

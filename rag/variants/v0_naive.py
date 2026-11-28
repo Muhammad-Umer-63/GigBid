@@ -1,3 +1,5 @@
-def retrieve(query: str, index, k: int = 5):
-    # TODO: Implement the mandatory baseline: dense top-k cosine retrieval.
-    raise NotImplementedError
+"""V0 baseline: one dense query over fixed-word chunks."""
+
+
+def retrieve(query, index, k=5):
+    return index.dense([query], k)[0]

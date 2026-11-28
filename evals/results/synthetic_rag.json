@@ -1,0 +1,2390 @@
+{
+  "dataset": "evals/datasets/synthetic_rag_dev.json",
+  "scope": "synthetic development set only",
+  "dataset_sha256": "2573a5373b1c837e56a1b17dd08ad360808a7bb94f2f1f95c105b1d8305b0976",
+  "corpus_sha256": "b23292613b9502ce130b11ce58f9e4da96710d50ac248c5110347f35aff0fc86",
+  "evidence_count": 25,
+  "chunk_count": 27,
+  "positive_queries": 16,
+  "negative_queries": 3,
+  "embedding_model": "nomic-embed-text",
+  "embedding_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "dimension": 768,
+  "settings": {
+    "variant": "v2",
+    "chunk_words": 80,
+    "overlap_words": 15,
+    "mmr": false,
+    "mmr_relevance_weight": 0.65,
+    "correction_threshold": 0.0,
+    "reranker": {
+      "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "onnx": "onnx/model_quint8_avx2.onnx",
+      "candidates": 12
+    }
+  },
+  "variants": {
+    "v0": {
+      "aggregate": {
+        "recall@5": 0.942708,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.981248,
+        "compound_recall@5": 0.805556,
+        "negative_abstentions": 0,
+        "corrective_retries": 0
+      },
+      "queries": [
+        {
+          "id": "api-auth",
+          "ranking": [
+            "syn-fastapi",
+            "syn-django",
+            "syn-tableau",
+            "syn-retention",
+            "syn-arq",
+            "syn-celery",
+            "syn-qdrant",
+            "syn-sse",
+            "syn-airflow",
+            "syn-cv"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "queue",
+          "ranking": [
+            "syn-celery",
+            "syn-arq",
+            "syn-sse",
+            "syn-airflow",
+            "syn-rerank",
+            "syn-fastapi",
+            "syn-vector",
+            "syn-tableau",
+            "syn-react",
+            "syn-powerbi"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ui",
+          "ranking": [
+            "syn-react",
+            "syn-jobs",
+            "syn-cv",
+            "syn-api",
+            "evidence-001",
+            "syn-sse",
+            "syn-claims",
+            "syn-celery",
+            "syn-rerank",
+            "syn-timeseries"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "stream",
+          "ranking": [
+            "syn-sse",
+            "syn-celery",
+            "syn-cv",
+            "syn-fastapi",
+            "syn-jobs",
+            "syn-arq",
+            "syn-react",
+            "syn-rerank",
+            "syn-airflow",
+            "syn-api"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9327783893101107
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "hybrid",
+          "ranking": [
+            "syn-vector",
+            "syn-qdrant",
+            "syn-rerank",
+            "evidence-001",
+            "syn-tableau",
+            "syn-fraud",
+            "syn-redshift",
+            "syn-powerbi",
+            "syn-retention",
+            "syn-dbt"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "rerank",
+          "ranking": [
+            "syn-rerank",
+            "syn-vector",
+            "evidence-001",
+            "syn-qdrant",
+            "syn-redshift",
+            "syn-retention",
+            "syn-airflow",
+            "syn-arq",
+            "syn-sse",
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "grounding",
+          "ranking": [
+            "syn-claims",
+            "syn-reviewm",
+            "syn-timeseries",
+            "syn-fraud",
+            "syn-react",
+            "syn-ocr",
+            "evidence-001",
+            "syn-retention",
+            "syn-fastapi",
+            "syn-arq"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "forecast",
+          "ranking": [
+            "syn-timeseries",
+            "syn-redshift",
+            "syn-reviewm",
+            "syn-powerbi",
+            "syn-fastapi",
+            "evidence-001",
+            "syn-tableau",
+            "syn-dbt",
+            "syn-retention",
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ocr",
+          "ranking": [
+            "syn-ocr",
+            "syn-fraud",
+            "syn-reviewm",
+            "evidence-001",
+            "syn-airflow",
+            "syn-redshift",
+            "syn-experiments",
+            "syn-vector",
+            "syn-qdrant",
+            "syn-react"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "imbalance",
+          "ranking": [
+            "syn-fraud",
+            "syn-vector",
+            "evidence-001",
+            "syn-experiments",
+            "syn-api",
+            "syn-rerank",
+            "syn-claims",
+            "syn-qdrant",
+            "syn-fastapi",
+            "syn-arq"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9639404333166532
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "warehouse",
+          "ranking": [
+            "syn-dbt",
+            "syn-redshift",
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-vector",
+            "syn-retention",
+            "syn-qdrant",
+            "syn-react",
+            "syn-reviewm",
+            "syn-celery"
+          ],
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9201391024327498
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "dashboard",
+          "ranking": [
+            "syn-powerbi",
+            "syn-retention",
+            "syn-tableau",
+            "syn-react",
+            "syn-jobs",
+            "syn-arq",
+            "evidence-001",
+            "syn-timeseries",
+            "syn-redshift",
+            "syn-fastapi"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "experiment",
+          "ranking": [
+            "syn-experiments",
+            "syn-fraud",
+            "syn-timeseries",
+            "evidence-001",
+            "syn-fastapi",
+            "syn-claims",
+            "syn-ocr",
+            "syn-vector",
+            "syn-reviewm",
+            "syn-tableau"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-web",
+          "ranking": [
+            "syn-fastapi",
+            "syn-react",
+            "syn-sse",
+            "syn-django",
+            "syn-cv",
+            "syn-retention",
+            "syn-rerank",
+            "syn-jobs",
+            "syn-dbt",
+            "syn-tableau"
+          ],
+          "metrics": {
+            "recall@5": 0.75,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9831153721074649
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-data",
+          "ranking": [
+            "syn-retention",
+            "syn-experiments",
+            "syn-redshift",
+            "evidence-001",
+            "syn-timeseries",
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-vector",
+            "syn-fraud",
+            "syn-api"
+          ],
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.932521091954824
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-ml",
+          "ranking": [
+            "syn-ocr",
+            "syn-fraud",
+            "syn-reviewm",
+            "syn-timeseries",
+            "syn-airflow",
+            "syn-powerbi",
+            "syn-tableau",
+            "syn-jobs",
+            "syn-vector",
+            "syn-fastapi"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9674679834891694
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-quantum",
+          "ranking": [
+            "syn-dbt",
+            "syn-redshift",
+            "evidence-001",
+            "syn-airflow",
+            "syn-fraud",
+            "syn-experiments",
+            "syn-qdrant",
+            "syn-rerank",
+            "syn-cv",
+            "syn-retention"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-audio",
+          "ranking": [
+            "syn-cv",
+            "syn-django",
+            "syn-rerank",
+            "syn-react",
+            "syn-arq",
+            "syn-timeseries",
+            "syn-claims",
+            "syn-airflow",
+            "evidence-001",
+            "syn-ocr"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-cad",
+          "ranking": [
+            "syn-cv",
+            "evidence-001",
+            "syn-airflow",
+            "syn-ocr",
+            "syn-claims",
+            "syn-redshift",
+            "syn-api",
+            "syn-react",
+            "syn-jobs",
+            "syn-fastapi"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        }
+      ]
+    },
+    "v1": {
+      "aggregate": {
+        "recall@5": 0.833333,
+        "mrr@10": 0.921875,
+        "ndcg@10": 0.923703,
+        "compound_recall@5": 0.388889,
+        "negative_abstentions": 0,
+        "corrective_retries": 0
+      },
+      "queries": [
+        {
+          "id": "api-auth",
+          "ranking": [
+            "syn-fastapi",
+            "syn-django",
+            "syn-tableau",
+            "syn-retention",
+            "syn-celery",
+            "syn-arq",
+            "syn-qdrant",
+            "syn-sse",
+            "syn-airflow",
+            "syn-cv"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "queue",
+          "ranking": [
+            "syn-celery",
+            "syn-arq",
+            "syn-sse",
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-vector",
+            "syn-rerank",
+            "syn-tableau",
+            "syn-react",
+            "syn-powerbi"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ui",
+          "ranking": [
+            "syn-react",
+            "syn-jobs",
+            "syn-cv",
+            "syn-api",
+            "syn-sse",
+            "evidence-001",
+            "syn-celery",
+            "syn-claims",
+            "syn-rerank",
+            "syn-timeseries"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "stream",
+          "ranking": [
+            "syn-sse",
+            "syn-celery",
+            "syn-fastapi",
+            "syn-arq",
+            "syn-rerank",
+            "syn-cv",
+            "syn-jobs",
+            "syn-airflow",
+            "syn-react",
+            "syn-api"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9180385079206221
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "hybrid",
+          "ranking": [
+            "syn-vector",
+            "syn-qdrant",
+            "syn-rerank",
+            "evidence-001",
+            "syn-tableau",
+            "syn-fraud",
+            "syn-redshift",
+            "syn-dbt",
+            "syn-powerbi",
+            "syn-celery"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "rerank",
+          "ranking": [
+            "syn-rerank",
+            "syn-vector",
+            "evidence-001",
+            "syn-qdrant",
+            "syn-redshift",
+            "syn-retention",
+            "syn-airflow",
+            "syn-sse",
+            "syn-arq",
+            "syn-fastapi"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "grounding",
+          "ranking": [
+            "syn-claims",
+            "syn-timeseries",
+            "syn-fraud",
+            "syn-reviewm",
+            "syn-react",
+            "syn-ocr",
+            "syn-fastapi",
+            "syn-retention",
+            "evidence-001",
+            "syn-arq"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "forecast",
+          "ranking": [
+            "syn-timeseries",
+            "syn-redshift",
+            "syn-powerbi",
+            "syn-reviewm",
+            "syn-fastapi",
+            "evidence-001",
+            "syn-tableau",
+            "syn-retention",
+            "syn-dbt",
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ocr",
+          "ranking": [
+            "syn-ocr",
+            "syn-fraud",
+            "evidence-001",
+            "syn-airflow",
+            "syn-reviewm",
+            "syn-redshift",
+            "syn-vector",
+            "syn-qdrant",
+            "syn-experiments",
+            "syn-react"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "imbalance",
+          "ranking": [
+            "syn-fraud",
+            "syn-vector",
+            "evidence-001",
+            "syn-rerank",
+            "syn-claims",
+            "syn-experiments",
+            "syn-api",
+            "syn-arq",
+            "syn-qdrant",
+            "syn-fastapi"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9639404333166532
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "warehouse",
+          "ranking": [
+            "syn-dbt",
+            "syn-redshift",
+            "syn-vector",
+            "syn-fastapi",
+            "syn-airflow",
+            "syn-qdrant",
+            "syn-reviewm",
+            "syn-retention",
+            "syn-react",
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9005687248376789
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "dashboard",
+          "ranking": [
+            "syn-powerbi",
+            "syn-retention",
+            "syn-arq",
+            "syn-fastapi",
+            "syn-tableau",
+            "syn-react",
+            "syn-jobs",
+            "syn-timeseries",
+            "syn-redshift",
+            "evidence-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "experiment",
+          "ranking": [
+            "syn-experiments",
+            "syn-fraud",
+            "syn-timeseries",
+            "evidence-001",
+            "syn-fastapi",
+            "syn-claims",
+            "syn-ocr",
+            "syn-vector",
+            "syn-reviewm",
+            "syn-tableau"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-web",
+          "ranking": [
+            "syn-fastapi",
+            "syn-sse",
+            "syn-cv",
+            "syn-retention",
+            "syn-rerank",
+            "syn-react",
+            "syn-django",
+            "syn-jobs",
+            "syn-arq",
+            "syn-tableau"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9198955289761087
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-data",
+          "ranking": [
+            "evidence-001",
+            "syn-fastapi",
+            "syn-api",
+            "syn-retention",
+            "syn-redshift",
+            "syn-timeseries",
+            "syn-vector",
+            "syn-experiments",
+            "syn-airflow",
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "mrr@10": 0.25,
+            "ndcg@10": 0.49141527484330927
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-ml",
+          "ranking": [
+            "syn-reviewm",
+            "syn-ocr",
+            "syn-fastapi",
+            "syn-vector",
+            "syn-airflow",
+            "syn-powerbi",
+            "syn-jobs",
+            "syn-fraud",
+            "syn-timeseries",
+            "syn-tableau"
+          ],
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "mrr@10": 0.5,
+            "ndcg@10": 0.5853898393086269
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-quantum",
+          "ranking": [
+            "syn-dbt",
+            "syn-redshift",
+            "evidence-001",
+            "syn-airflow",
+            "syn-fraud",
+            "syn-experiments",
+            "syn-rerank",
+            "syn-qdrant",
+            "syn-retention",
+            "syn-cv"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-audio",
+          "ranking": [
+            "syn-rerank",
+            "syn-react",
+            "syn-arq",
+            "syn-django",
+            "syn-cv",
+            "syn-claims",
+            "syn-fastapi",
+            "evidence-001",
+            "syn-timeseries",
+            "syn-airflow"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-cad",
+          "ranking": [
+            "syn-cv",
+            "evidence-001",
+            "syn-airflow",
+            "syn-ocr",
+            "syn-api",
+            "syn-claims",
+            "syn-fastapi",
+            "syn-jobs",
+            "syn-react",
+            "syn-redshift"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        }
+      ]
+    },
+    "v2": {
+      "aggregate": {
+        "recall@5": 0.947917,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.982987,
+        "compound_recall@5": 1.0,
+        "negative_abstentions": 0,
+        "corrective_retries": 0
+      },
+      "queries": [
+        {
+          "id": "api-auth",
+          "ranking": [
+            "syn-fastapi",
+            "syn-django",
+            "syn-tableau",
+            "syn-arq",
+            "syn-jobs",
+            "syn-react",
+            "syn-retention",
+            "syn-celery",
+            "syn-dbt",
+            "syn-qdrant"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "queue",
+          "ranking": [
+            "syn-celery",
+            "syn-arq",
+            "syn-fastapi",
+            "syn-react",
+            "syn-tableau",
+            "syn-ocr",
+            "syn-sse",
+            "syn-airflow",
+            "syn-rerank",
+            "evidence-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ui",
+          "ranking": [
+            "syn-react",
+            "syn-cv",
+            "syn-jobs",
+            "evidence-001",
+            "syn-sse",
+            "syn-rerank",
+            "syn-api",
+            "syn-fastapi",
+            "syn-experiments",
+            "syn-claims"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "stream",
+          "ranking": [
+            "syn-sse",
+            "syn-fastapi",
+            "syn-celery",
+            "syn-react",
+            "syn-cv",
+            "syn-arq",
+            "syn-jobs",
+            "syn-api",
+            "syn-ocr",
+            "syn-rerank"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9180385079206221
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "hybrid",
+          "ranking": [
+            "syn-vector",
+            "syn-rerank",
+            "syn-qdrant",
+            "syn-tableau",
+            "syn-retention",
+            "syn-redshift",
+            "syn-timeseries",
+            "evidence-001",
+            "syn-fraud",
+            "syn-ocr"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9639404333166532
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "rerank",
+          "ranking": [
+            "syn-rerank",
+            "syn-vector",
+            "syn-retention",
+            "syn-sse",
+            "syn-airflow",
+            "syn-powerbi",
+            "evidence-001",
+            "syn-fastapi",
+            "syn-qdrant",
+            "syn-redshift"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "grounding",
+          "ranking": [
+            "syn-claims",
+            "syn-reviewm",
+            "syn-react",
+            "syn-fastapi",
+            "syn-jobs",
+            "syn-timeseries",
+            "syn-fraud",
+            "syn-rerank",
+            "syn-powerbi",
+            "syn-ocr"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "forecast",
+          "ranking": [
+            "syn-timeseries",
+            "syn-powerbi",
+            "syn-redshift",
+            "syn-fastapi",
+            "syn-api",
+            "syn-reviewm",
+            "syn-experiments",
+            "syn-claims",
+            "evidence-001",
+            "syn-jobs"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ocr",
+          "ranking": [
+            "syn-ocr",
+            "syn-airflow",
+            "syn-reviewm",
+            "evidence-001",
+            "syn-react",
+            "syn-redshift",
+            "syn-fraud",
+            "syn-powerbi",
+            "syn-claims",
+            "syn-experiments"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "imbalance",
+          "ranking": [
+            "syn-fraud",
+            "evidence-001",
+            "syn-vector",
+            "syn-api",
+            "syn-fastapi",
+            "syn-arq",
+            "syn-experiments",
+            "syn-rerank",
+            "syn-reviewm",
+            "syn-claims"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "warehouse",
+          "ranking": [
+            "syn-dbt",
+            "syn-redshift",
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-celery",
+            "syn-reviewm",
+            "syn-vector",
+            "syn-retention",
+            "syn-cv",
+            "syn-qdrant"
+          ],
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9334961902400011
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "dashboard",
+          "ranking": [
+            "syn-powerbi",
+            "syn-react",
+            "syn-tableau",
+            "syn-retention",
+            "syn-jobs",
+            "syn-arq",
+            "syn-fastapi",
+            "syn-reviewm",
+            "syn-sse",
+            "evidence-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.944847956559586
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "experiment",
+          "ranking": [
+            "syn-experiments",
+            "evidence-001",
+            "syn-fastapi",
+            "syn-ocr",
+            "syn-fraud",
+            "syn-timeseries",
+            "syn-celery",
+            "syn-api",
+            "syn-claims",
+            "syn-jobs"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-web",
+          "ranking": [
+            "syn-react",
+            "syn-fastapi",
+            "syn-sse",
+            "syn-jobs",
+            "syn-tableau",
+            "syn-retention",
+            "syn-cv",
+            "syn-django",
+            "syn-vector",
+            "syn-rerank"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-data",
+          "ranking": [
+            "syn-retention",
+            "syn-experiments",
+            "syn-redshift",
+            "syn-airflow",
+            "evidence-001",
+            "syn-timeseries",
+            "syn-fraud",
+            "syn-fastapi",
+            "syn-reviewm",
+            "syn-vector"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9674679834891694
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-ml",
+          "ranking": [
+            "syn-ocr",
+            "syn-fraud",
+            "syn-timeseries",
+            "syn-vector",
+            "syn-tableau",
+            "syn-fastapi",
+            "syn-reviewm",
+            "evidence-001",
+            "syn-airflow",
+            "syn-powerbi"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-quantum",
+          "ranking": [
+            "syn-airflow",
+            "syn-qdrant",
+            "syn-experiments",
+            "syn-dbt",
+            "syn-fastapi",
+            "syn-powerbi",
+            "syn-redshift",
+            "evidence-001",
+            "syn-arq",
+            "syn-django"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-audio",
+          "ranking": [
+            "syn-rerank",
+            "syn-cv",
+            "syn-arq",
+            "evidence-001",
+            "syn-django",
+            "syn-powerbi",
+            "syn-qdrant",
+            "syn-react",
+            "syn-reviewm",
+            "syn-jobs"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-cad",
+          "ranking": [
+            "evidence-001",
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-cv",
+            "syn-fraud",
+            "syn-ocr",
+            "syn-vector",
+            "syn-claims",
+            "syn-reviewm",
+            "syn-redshift"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        }
+      ]
+    },
+    "v3": {
+      "aggregate": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.972249,
+        "compound_recall@5": 1.0,
+        "negative_abstentions": 0,
+        "corrective_retries": 0
+      },
+      "queries": [
+        {
+          "id": "api-auth",
+          "ranking": [
+            "syn-fastapi",
+            "syn-django",
+            "syn-tableau",
+            "syn-celery",
+            "syn-react",
+            "syn-jobs",
+            "syn-arq",
+            "syn-timeseries",
+            "syn-retention",
+            "syn-sse"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "queue",
+          "ranking": [
+            "syn-arq",
+            "syn-celery",
+            "syn-rerank",
+            "syn-sse",
+            "syn-redshift",
+            "syn-react",
+            "syn-airflow",
+            "evidence-001",
+            "syn-tableau",
+            "syn-ocr"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.7967075809905066
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ui",
+          "ranking": [
+            "syn-react",
+            "syn-cv",
+            "syn-sse",
+            "syn-jobs",
+            "syn-api",
+            "syn-rerank",
+            "syn-fastapi",
+            "syn-experiments",
+            "syn-claims",
+            "syn-qdrant"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "stream",
+          "ranking": [
+            "syn-sse",
+            "syn-react",
+            "syn-fastapi",
+            "syn-jobs",
+            "syn-arq",
+            "syn-cv",
+            "syn-rerank",
+            "syn-celery",
+            "syn-airflow",
+            "syn-ocr"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.944847956559586
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "hybrid",
+          "ranking": [
+            "syn-vector",
+            "syn-rerank",
+            "syn-timeseries",
+            "syn-fraud",
+            "syn-qdrant",
+            "evidence-001",
+            "syn-ocr",
+            "syn-dbt",
+            "syn-tableau",
+            "syn-redshift"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9327783893101107
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "rerank",
+          "ranking": [
+            "syn-rerank",
+            "syn-vector",
+            "syn-qdrant",
+            "syn-fastapi",
+            "evidence-001",
+            "syn-redshift",
+            "syn-retention",
+            "syn-powerbi",
+            "syn-react",
+            "syn-arq"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "grounding",
+          "ranking": [
+            "syn-claims",
+            "syn-reviewm",
+            "syn-fastapi",
+            "syn-fraud",
+            "syn-react",
+            "syn-jobs",
+            "syn-timeseries",
+            "syn-ocr",
+            "evidence-001",
+            "syn-qdrant"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "forecast",
+          "ranking": [
+            "syn-timeseries",
+            "syn-redshift",
+            "evidence-001",
+            "syn-dbt",
+            "syn-powerbi",
+            "syn-experiments",
+            "syn-api",
+            "syn-reviewm",
+            "syn-fastapi",
+            "syn-claims"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ocr",
+          "ranking": [
+            "syn-ocr",
+            "syn-reviewm",
+            "syn-powerbi",
+            "syn-fraud",
+            "syn-fastapi",
+            "syn-claims",
+            "syn-react",
+            "syn-redshift",
+            "syn-airflow",
+            "syn-experiments"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "imbalance",
+          "ranking": [
+            "syn-fraud",
+            "syn-vector",
+            "evidence-001",
+            "syn-api",
+            "syn-experiments",
+            "syn-rerank",
+            "syn-reviewm",
+            "syn-claims",
+            "syn-retention",
+            "syn-arq"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9639404333166532
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "warehouse",
+          "ranking": [
+            "syn-dbt",
+            "syn-celery",
+            "syn-redshift",
+            "syn-airflow",
+            "syn-reviewm",
+            "syn-qdrant",
+            "syn-react",
+            "syn-retention",
+            "syn-fastapi",
+            "syn-vector"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.924133208028394
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "dashboard",
+          "ranking": [
+            "syn-powerbi",
+            "syn-retention",
+            "syn-tableau",
+            "syn-react",
+            "syn-timeseries",
+            "syn-reviewm",
+            "syn-arq",
+            "syn-jobs",
+            "evidence-001",
+            "syn-fastapi"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "experiment",
+          "ranking": [
+            "syn-experiments",
+            "syn-fastapi",
+            "syn-fraud",
+            "syn-api",
+            "evidence-001",
+            "syn-ocr",
+            "syn-timeseries",
+            "syn-rerank",
+            "syn-claims",
+            "syn-celery"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-web",
+          "ranking": [
+            "syn-react",
+            "syn-sse",
+            "syn-fastapi",
+            "syn-django",
+            "syn-jobs",
+            "syn-retention",
+            "syn-tableau",
+            "syn-powerbi",
+            "syn-cv",
+            "syn-dbt"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9935774939007994
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-data",
+          "ranking": [
+            "syn-retention",
+            "syn-experiments",
+            "syn-airflow",
+            "syn-redshift",
+            "evidence-001",
+            "syn-timeseries",
+            "syn-fraud",
+            "syn-reviewm",
+            "syn-api",
+            "syn-rerank"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-ml",
+          "ranking": [
+            "syn-ocr",
+            "syn-fraud",
+            "syn-timeseries",
+            "syn-reviewm",
+            "syn-powerbi",
+            "syn-tableau",
+            "syn-vector",
+            "evidence-001",
+            "syn-redshift",
+            "syn-airflow"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-quantum",
+          "ranking": [
+            "syn-experiments",
+            "syn-dbt",
+            "evidence-001",
+            "syn-fastapi",
+            "syn-rerank",
+            "syn-redshift",
+            "syn-airflow",
+            "syn-arq",
+            "syn-powerbi",
+            "syn-fraud"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-audio",
+          "ranking": [
+            "syn-cv",
+            "syn-fastapi",
+            "evidence-001",
+            "syn-react",
+            "syn-rerank",
+            "syn-django",
+            "syn-powerbi",
+            "syn-qdrant",
+            "syn-arq",
+            "syn-ocr"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-cad",
+          "ranking": [
+            "evidence-001",
+            "syn-cv",
+            "syn-redshift",
+            "syn-fastapi",
+            "syn-api",
+            "syn-ocr",
+            "syn-fraud",
+            "syn-vector",
+            "syn-claims",
+            "syn-arq"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        }
+      ]
+    },
+    "v8": {
+      "aggregate": {
+        "recall@5": 0.609375,
+        "mrr@10": 0.875,
+        "ndcg@10": 0.774118,
+        "compound_recall@5": 0.805556,
+        "negative_abstentions": 3,
+        "corrective_retries": 12
+      },
+      "queries": [
+        {
+          "id": "api-auth",
+          "ranking": [
+            "syn-fastapi"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.8262346571285599
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "queue",
+          "ranking": [
+            "syn-celery",
+            "syn-arq"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ui",
+          "ranking": [
+            "syn-react"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "stream",
+          "ranking": [
+            "syn-sse"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.8262346571285599
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "reconnect a React client after dropped connection"
+          ]
+        },
+        {
+          "id": "hybrid",
+          "ranking": [
+            "syn-vector"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.8262346571285599
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "semantic paraphrase"
+          ]
+        },
+        {
+          "id": "rerank",
+          "ranking": [
+            "syn-rerank"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.8262346571285599
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "Use a small neural model to jointly encode query"
+          ]
+        },
+        {
+          "id": "grounding",
+          "ranking": [],
+          "metrics": {
+            "recall@5": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "Review past-work assertions in generated bids",
+            "strip claims lacking portfolio quotes"
+          ]
+        },
+        {
+          "id": "forecast",
+          "ranking": [
+            "syn-timeseries"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ocr",
+          "ranking": [],
+          "metrics": {
+            "recall@5": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "Turn photographed invoices into structured amounts",
+            "manually review uncertain extracted fields"
+          ]
+        },
+        {
+          "id": "imbalance",
+          "ranking": [
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.8262346571285599
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "Evaluate an imbalanced binary classifier using PR-AUC"
+          ]
+        },
+        {
+          "id": "warehouse",
+          "ranking": [
+            "syn-dbt"
+          ],
+          "metrics": {
+            "recall@5": 0.3333333333333333,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.7262287617954056
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "Validate unique keys with dbt",
+            "monitor stale source data"
+          ]
+        },
+        {
+          "id": "dashboard",
+          "ranking": [
+            "syn-powerbi"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.8262346571285599
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "rate of subscribers leaving"
+          ]
+        },
+        {
+          "id": "experiment",
+          "ranking": [
+            "syn-experiments"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-web",
+          "ranking": [
+            "syn-react",
+            "syn-fastapi",
+            "syn-sse"
+          ],
+          "metrics": {
+            "recall@5": 0.75,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9368830196397312
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-data",
+          "ranking": [
+            "syn-retention",
+            "syn-experiments",
+            "syn-airflow"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-ml",
+          "ranking": [
+            "syn-ocr",
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.7653606369886218
+          },
+          "corrected": true,
+          "missing_requirements": [
+            "forecast retail volume using weekly history"
+          ]
+        },
+        {
+          "id": "negative-quantum",
+          "ranking": [],
+          "metrics": null,
+          "corrected": true,
+          "missing_requirements": [
+            "Design a cryogenic dilution refrigerator for superconducting quantum qubits"
+          ]
+        },
+        {
+          "id": "negative-audio",
+          "ranking": [],
+          "metrics": null,
+          "corrected": true,
+          "missing_requirements": [
+            "Master an orchestral recording",
+            "balance multitrack audio in Pro Tools"
+          ]
+        },
+        {
+          "id": "negative-cad",
+          "ranking": [],
+          "metrics": null,
+          "corrected": true,
+          "missing_requirements": [
+            "Create parametric CAD drawings for injection molding using SolidWorks"
+          ]
+        }
+      ]
+    },
+    "v2+mmr": {
+      "aggregate": {
+        "recall@5": 0.932292,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.98239,
+        "compound_recall@5": 0.916667,
+        "negative_abstentions": 0,
+        "corrective_retries": 0
+      },
+      "queries": [
+        {
+          "id": "api-auth",
+          "ranking": [
+            "syn-fastapi",
+            "syn-django",
+            "syn-tableau",
+            "syn-arq",
+            "syn-dbt",
+            "syn-vector",
+            "syn-rerank",
+            "syn-retention",
+            "syn-jobs",
+            "syn-react"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "queue",
+          "ranking": [
+            "syn-celery",
+            "syn-arq",
+            "syn-fastapi",
+            "syn-react",
+            "evidence-001",
+            "syn-tableau",
+            "syn-rerank",
+            "syn-redshift",
+            "syn-retention",
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ui",
+          "ranking": [
+            "syn-react",
+            "syn-cv",
+            "syn-jobs",
+            "syn-sse",
+            "evidence-001",
+            "syn-fastapi",
+            "syn-rerank",
+            "syn-experiments",
+            "syn-qdrant",
+            "syn-vector"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "stream",
+          "ranking": [
+            "syn-sse",
+            "syn-fastapi",
+            "syn-react",
+            "syn-celery",
+            "syn-cv",
+            "syn-arq",
+            "syn-jobs",
+            "syn-rerank",
+            "syn-api",
+            "syn-powerbi"
+          ],
+          "metrics": {
+            "recall@5": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9180385079206221
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "hybrid",
+          "ranking": [
+            "syn-vector",
+            "syn-rerank",
+            "syn-tableau",
+            "syn-qdrant",
+            "syn-retention",
+            "syn-redshift",
+            "syn-timeseries",
+            "syn-dbt",
+            "syn-powerbi",
+            "evidence-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.944847956559586
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "rerank",
+          "ranking": [
+            "syn-rerank",
+            "syn-vector",
+            "syn-retention",
+            "syn-sse",
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-powerbi",
+            "evidence-001",
+            "syn-api",
+            "syn-react"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "grounding",
+          "ranking": [
+            "syn-claims",
+            "syn-reviewm",
+            "syn-react",
+            "syn-jobs",
+            "syn-ocr",
+            "evidence-001",
+            "syn-fastapi",
+            "syn-qdrant",
+            "syn-retention",
+            "syn-cv"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "forecast",
+          "ranking": [
+            "syn-timeseries",
+            "syn-powerbi",
+            "syn-redshift",
+            "syn-fastapi",
+            "syn-experiments",
+            "syn-jobs",
+            "syn-claims",
+            "syn-dbt",
+            "syn-ocr",
+            "syn-api"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "ocr",
+          "ranking": [
+            "syn-ocr",
+            "syn-reviewm",
+            "syn-airflow",
+            "evidence-001",
+            "syn-react",
+            "syn-claims",
+            "syn-fraud",
+            "syn-redshift",
+            "syn-fastapi",
+            "syn-tableau"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "imbalance",
+          "ranking": [
+            "syn-fraud",
+            "evidence-001",
+            "syn-vector",
+            "syn-api",
+            "syn-fastapi",
+            "syn-arq",
+            "syn-retention",
+            "syn-timeseries",
+            "syn-experiments",
+            "syn-jobs"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "warehouse",
+          "ranking": [
+            "syn-dbt",
+            "syn-redshift",
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-celery",
+            "syn-reviewm",
+            "syn-vector",
+            "syn-django",
+            "syn-timeseries",
+            "syn-powerbi"
+          ],
+          "metrics": {
+            "recall@5": 0.6666666666666666,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9334961902400011
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "dashboard",
+          "ranking": [
+            "syn-powerbi",
+            "syn-react",
+            "syn-tableau",
+            "syn-arq",
+            "syn-retention",
+            "syn-jobs",
+            "syn-fastapi",
+            "syn-sse",
+            "syn-reviewm",
+            "evidence-001"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9327783893101107
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "experiment",
+          "ranking": [
+            "syn-experiments",
+            "syn-fastapi",
+            "evidence-001",
+            "syn-ocr",
+            "syn-celery",
+            "syn-timeseries",
+            "syn-rerank",
+            "syn-tableau",
+            "syn-powerbi",
+            "syn-fraud"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-web",
+          "ranking": [
+            "syn-react",
+            "syn-fastapi",
+            "syn-sse",
+            "syn-retention",
+            "syn-tableau",
+            "syn-jobs",
+            "syn-cv",
+            "syn-django",
+            "syn-api",
+            "syn-redshift"
+          ],
+          "metrics": {
+            "recall@5": 0.75,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9890862835774268
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-data",
+          "ranking": [
+            "syn-retention",
+            "syn-experiments",
+            "syn-airflow",
+            "syn-redshift",
+            "evidence-001",
+            "syn-timeseries",
+            "syn-fraud",
+            "syn-dbt",
+            "syn-api",
+            "syn-rerank"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "compound-ml",
+          "ranking": [
+            "syn-ocr",
+            "syn-fraud",
+            "syn-timeseries",
+            "syn-fastapi",
+            "syn-vector",
+            "syn-tableau",
+            "evidence-001",
+            "syn-powerbi",
+            "syn-redshift",
+            "syn-retention"
+          ],
+          "metrics": {
+            "recall@5": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-quantum",
+          "ranking": [
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-qdrant",
+            "syn-experiments",
+            "syn-arq",
+            "syn-rerank",
+            "syn-api",
+            "syn-retention",
+            "syn-dbt",
+            "syn-powerbi"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-audio",
+          "ranking": [
+            "syn-rerank",
+            "syn-cv",
+            "syn-arq",
+            "syn-django",
+            "syn-timeseries",
+            "syn-fastapi",
+            "syn-ocr",
+            "evidence-001",
+            "syn-powerbi",
+            "syn-qdrant"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        },
+        {
+          "id": "negative-cad",
+          "ranking": [
+            "evidence-001",
+            "syn-airflow",
+            "syn-fastapi",
+            "syn-django",
+            "syn-cv",
+            "syn-ocr",
+            "syn-fraud",
+            "syn-claims",
+            "syn-reviewm",
+            "syn-vector"
+          ],
+          "metrics": null,
+          "corrected": false,
+          "missing_requirements": []
+        }
+      ]
+    }
+  }
+}

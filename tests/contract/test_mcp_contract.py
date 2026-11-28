@@ -51,6 +51,8 @@ async def test_portfolio_resources_prompt_and_bounds_over_mcp():
         }
         resource = await client.read_resource(AnyUrl("portfolio://case/evidence-001"))
         assert json.loads(resource.contents[0].text)["evidence_id"] == "evidence-001"
+        proposal = await client.read_resource(AnyUrl("portfolio://proposal/syn-claims"))
+        assert json.loads(proposal.contents[0].text)["type"] == "proposal"
         case = await client.call_tool("get_case_study", {"id": "evidence-001"})
         assert case.structuredContent["type"] == "case_study"
         skills = await client.call_tool("list_skills")

@@ -31,14 +31,16 @@ against double-booking a synthetic workspace slot. The storage scope is a single
 workspace. There are no marketplace or Google API calls in these servers.
 
 Portfolio's `build_server(search=...)` accepts a replacement search function behind the
-existing MCP tool. The current implementation uses keyword overlap with metadata filters.
-Phase B can replace the backing search while keeping the MCP arguments and result model.
+existing MCP tool. Its Phase B default filters by metadata, then combines cosine ranking
+and BM25 with reciprocal rank fusion. The external tool arguments and result remain the same.
+Document vectors are stored by model digest and chunk content in a local SQLite cache.
 
 The demo obtains one job and its portfolio evidence, retrieves the MCP screening prompt,
 and passes those inputs to the configured chat model. A Pydantic response schema defines
 the draft fields. The demo checks that the listed IDs exist in returned evidence and appear
-in the cover letter. It displays a Marketplace `dry_run` preview. Claim verification and
-multi-agent decision logic are future phases.
+in the cover letter. Phase B now checks the proposed text against retrieved evidence and
+filters unsupported sentences before showing a Marketplace `dry_run` preview. Multi-agent
+decision logic is planned for Phase C.
 
 ## Planned graph and application boundaries
 

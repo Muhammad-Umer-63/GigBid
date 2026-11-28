@@ -1,0 +1,73 @@
+{
+  "scope": "synthetic local development only",
+  "variant": "v2",
+  "verifier": "openai/gpt-oss-20b",
+  "mcp": {
+    "transport": "stdio",
+    "tool": "search_evidence",
+    "arguments": {
+      "requirement": "Celery dispatch on Redis with retry and idempotency",
+      "k": 5
+    },
+    "ranked_ids": [
+      "syn-celery",
+      "syn-arq",
+      "syn-dbt",
+      "syn-sse",
+      "syn-react"
+    ],
+    "claim_evidence": [
+      "evidence-001"
+    ]
+  },
+  "original": "I built a reproducible classification experiment in Python using scikit-learn [evidence-001]. I deployed that model to 12 banks [evidence-001]. I evaluated that coursework with precision, recall and a confusion matrix [evidence-001]. For this job I would create a confusion matrix and report minority-class recall.",
+  "claims": [
+    {
+      "sentence_id": 0,
+      "sentence": "I built a reproducible classification experiment in Python using scikit-learn [evidence-001].",
+      "text": "I built a reproducible classification experiment in Python using scikit-learn [evidence-001].",
+      "status": "supported",
+      "evidence_id": "evidence-001",
+      "support_quote": "Built a reproducible classification experiment using Python and scikit-learn.",
+      "reason": "Evidence-001 explicitly states the experiment was built using Python and scikit-learn."
+    },
+    {
+      "sentence_id": 1,
+      "sentence": "I deployed that model to 12 banks [evidence-001].",
+      "text": "I deployed that model to 12 banks [evidence-001].",
+      "status": "unsupported",
+      "evidence_id": "",
+      "support_quote": "",
+      "reason": "Evidence-001 does not mention deployment to banks."
+    },
+    {
+      "sentence_id": 2,
+      "sentence": "I evaluated that coursework with precision, recall and a confusion matrix [evidence-001].",
+      "text": "I evaluated that coursework with precision, recall and a confusion matrix [evidence-001].",
+      "status": "partly_supported",
+      "evidence_id": "",
+      "support_quote": "",
+      "reason": "Evidence-001 confirms precision and recall were documented, but does not mention a confusion matrix."
+    },
+    {
+      "sentence_id": 3,
+      "sentence": "For this job I would create a confusion matrix and report minority-class recall.",
+      "text": "For this job I would create a confusion matrix and report minority-class recall.",
+      "status": "proposed",
+      "evidence_id": "",
+      "support_quote": "",
+      "reason": "The claim is a future intention, not a past claim supported by evidence."
+    }
+  ],
+  "verdict_counts": {
+    "supported": 1,
+    "unsupported": 1,
+    "partly_supported": 1,
+    "proposed": 1
+  },
+  "sentences_removed": 2,
+  "sanitized": "I built a reproducible classification experiment in Python using scikit-learn [evidence-001]. For this job I would create a confusion matrix and report minority-class recall.",
+  "evidence_ids": [
+    "evidence-001"
+  ]
+}

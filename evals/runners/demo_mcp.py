@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from agent.mcp_client import build_mcp_client, get_agent_tools, invoke_tool
 from agent.settings import build_chat_model, load_prompt
+from rag.verify import sanitize_draft, verify_sections
 
 
 class DemoDraft(BaseModel):
@@ -73,13 +74,22 @@ async def run_demo(*, local: bool = False) -> dict[str, Any]:
     if not all(f"[{id}]" in draft.cover_letter for id in draft.evidence_ids):
         raise ValueError("The cover letter must contain its cited evidence IDs.")
 
+    verification = await verify_sections(
+        {"cover_letter": draft.cover_letter, "screening_answer": draft.screening_answer},
+        evidence, chat=build_chat_model("claim_verifier", local=local),
+    )
+    cover_letter, cover_ids = sanitize_draft(verification["cover_letter"])
+    screening_answer, screening_ids = sanitize_draft(verification["screening_answer"])
+    if not cover_letter:
+        raise ValueError("No cover-letter text passed claim verification.")
+
     operator = {tool.name: tool for tool in await client.get_tools(server_name="marketplace")}
     await call("demo_operator", "marketplace", operator["create_proposal_draft"], {
         "payload": {
             "job_id": job["job_id"],
-            "cover_letter": draft.cover_letter,
-            "screening_answers": [draft.screening_answer],
-            "evidence_ids": draft.evidence_ids,
+            "cover_letter": cover_letter,
+            "screening_answers": [screening_answer] if screening_answer else [],
+            "evidence_ids": list(dict.fromkeys([*cover_ids, *screening_ids])),
         },
         "idempotency_key": "demo-proposal-preview",
         "dry_run": True,
@@ -97,6 +107,10 @@ async def run_demo(*, local: bool = False) -> dict[str, Any]:
             "draft": draft.model_dump(),
         },
         "tool_calls": steps,
+        "claim_verification": {
+            name: [verdict.model_dump() for verdict in verdicts]
+            for name, verdicts in verification.items()
+        },
     }
 
 

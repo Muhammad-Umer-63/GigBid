@@ -38,19 +38,25 @@ AGENT_TOOLS = {
 
 def build_mcp_client(
     *, marketplace_mode: str | None = None, mock_db: Path | None = None,
+    portfolio_variant: str | None = None,
 ) -> MultiServerMCPClient:
     mode = marketplace_mode or setting("MARKETPLACE_MODE") or load_config()["marketplace"]["mode"]
     if mode != MOCK_MODE:
         raise ValueError("Only marketplace mode local_mock is implemented.")
     db_path = str(mock_db.resolve()) if mock_db is not None else setting("GIGBID_MOCK_DB")
+    configured_variant = portfolio_variant or setting("GIGBID_RAG_VARIANT")
+    db_env = {"GIGBID_MOCK_DB": db_path} if db_path else {}
+    portfolio_env = {"GIGBID_RAG_VARIANT": configured_variant} if configured_variant else {}
     connections: dict[str, StdioConnection] = {
         server: {
             "transport": "stdio",
             "command": sys.executable,
             "args": ["-m", module],
             "cwd": PROJECT_ROOT,
-            "env": {"GIGBID_MOCK_DB": db_path} if db_path else None,
-            "session_kwargs": {"read_timeout_seconds": timedelta(seconds=10)},
+            "env": portfolio_env if server == "portfolio" else db_env,
+            "session_kwargs": {
+                "read_timeout_seconds": timedelta(seconds=45 if server == "portfolio" else 10),
+            },
         }
         for server, module in SERVER_MODULES.items()
     }

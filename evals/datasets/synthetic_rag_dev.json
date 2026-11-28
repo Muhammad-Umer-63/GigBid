@@ -1,0 +1,145 @@
+[
+  {
+    "id": "api-auth",
+    "query": "Find prior work enforcing tenant isolation with OAuth2 on a Postgres-backed inventory API.",
+    "relevance": {
+      "syn-fastapi": 2,
+      "syn-django": 1
+    }
+  },
+  {
+    "id": "queue",
+    "query": "Implement Celery dispatch from Redis and prevent sending duplicate notifications after retry.",
+    "relevance": {
+      "syn-celery": 2,
+      "syn-arq": 1
+    }
+  },
+  {
+    "id": "ui",
+    "query": "Test keyboard focus in an accessible React approval dialog using Playwright.",
+    "relevance": {
+      "syn-react": 2
+    }
+  },
+  {
+    "id": "stream",
+    "query": "Send progress updates from FastAPI without polling; reconnect a React client after dropped connection.",
+    "relevance": {
+      "syn-sse": 2,
+      "syn-jobs": 1
+    }
+  },
+  {
+    "id": "hybrid",
+    "query": "Search tickets by literal error code and semantic paraphrase; combine result ranks with reciprocal rank fusion.",
+    "relevance": {
+      "syn-vector": 2,
+      "syn-qdrant": 1
+    }
+  },
+  {
+    "id": "rerank",
+    "query": "Use a small neural model to jointly encode query and passage and rerank existing search results.",
+    "relevance": {
+      "syn-rerank": 2,
+      "syn-vector": 1
+    }
+  },
+  {
+    "id": "grounding",
+    "query": "Review past-work assertions in generated bids and strip claims lacking portfolio quotes.",
+    "relevance": {
+      "syn-claims": 2
+    }
+  },
+  {
+    "id": "forecast",
+    "query": "Forecast next week's retail quantity with time-aware validation and compare a naive seasonal model.",
+    "relevance": {
+      "syn-timeseries": 2
+    }
+  },
+  {
+    "id": "ocr",
+    "query": "Turn photographed invoices into structured amounts and manually review uncertain extracted fields.",
+    "relevance": {
+      "syn-ocr": 2
+    }
+  },
+  {
+    "id": "imbalance",
+    "query": "Evaluate an imbalanced binary classifier using PR-AUC and minority-class recall.",
+    "relevance": {
+      "syn-fraud": 2,
+      "evidence-001": 1
+    }
+  },
+  {
+    "id": "warehouse",
+    "query": "Validate unique keys with dbt and update incremental BigQuery tables and monitor stale source data.",
+    "relevance": {
+      "syn-dbt": 2,
+      "syn-reviewm": 1,
+      "syn-airflow": 1
+    }
+  },
+  {
+    "id": "dashboard",
+    "query": "Set up an interactive dashboard to visualize monthly recurring revenue and rate of subscribers leaving.",
+    "relevance": {
+      "syn-powerbi": 2,
+      "syn-retention": 1
+    }
+  },
+  {
+    "id": "experiment",
+    "query": "Check if random assignment ratios are wrong before estimating checkout conversion lift from a controlled test.",
+    "relevance": {
+      "syn-experiments": 2
+    }
+  },
+  {
+    "id": "compound-web",
+    "query": "Build a mobile React approval dashboard and stream execution progress with reconnect and support PostgreSQL-backed tenant auth.",
+    "relevance": {
+      "syn-react": 2,
+      "syn-sse": 2,
+      "syn-fastapi": 2,
+      "syn-jobs": 1
+    }
+  },
+  {
+    "id": "compound-data",
+    "query": "Set up nightly data ingestion and build a retention cohort matrix and evaluate a randomized checkout experiment.",
+    "relevance": {
+      "syn-airflow": 2,
+      "syn-retention": 2,
+      "syn-experiments": 2
+    }
+  },
+  {
+    "id": "compound-ml",
+    "query": "Extract fields from invoice PDFs and score rare suspicious payments and forecast retail volume using weekly history.",
+    "relevance": {
+      "syn-ocr": 2,
+      "syn-fraud": 2,
+      "syn-timeseries": 2
+    }
+  },
+  {
+    "id": "negative-quantum",
+    "query": "Design a cryogenic dilution refrigerator for superconducting quantum qubits.",
+    "relevance": {}
+  },
+  {
+    "id": "negative-audio",
+    "query": "Master an orchestral recording and balance multitrack audio in Pro Tools.",
+    "relevance": {}
+  },
+  {
+    "id": "negative-cad",
+    "query": "Create parametric CAD drawings for injection molding using SolidWorks.",
+    "relevance": {}
+  }
+]

@@ -32,3 +32,23 @@ in the screening answer despite a prospective-only instruction. The demo validat
 IDs. The local Ollama run also loosely associates proposed methods with the coursework,
 which illustrates the same limitation. Automated verification of each claim is planned for
 Part B.
+
+## Phase B
+
+Codex implemented document loaders, provenance and fixed-word chunking in `rag/ingest/`,
+the Ollama vector cache and ranking helpers in `rag/index/`, V0/V1/V2/V3/V8 and MMR in
+`rag/variants/` and `rag/retriever.py`, and the verifier in `rag/verify.py`. It connected
+these to the existing Portfolio MCP tool and CLI preview, authored the fictional corpus
+and relevance judgments, and added tests and reproduction notes. The reranker is an
+existing public MiniLM model. Its ONNX weights are downloaded from a pinned revision.
+
+The initial decomposition discarded the full-query context. Codex identified the failure
+and kept the original query as a ranking alongside extracted subqueries. MRR@10 improved
+from 0.890625 to 0.921875 on the same small synthetic set. V1 still trailed the dense
+baseline, including on the compound subset. This informed the choice to keep V2 as the
+default. The labels and corpus share an author, so the student's independent review and
+results on instructor data remain important.
+
+The hosted Phase B draft reached preview. The explicit local Qwen run stopped when its
+verdicts left an empty cover letter. Codex retained the verification gate and recorded
+the local limitation.

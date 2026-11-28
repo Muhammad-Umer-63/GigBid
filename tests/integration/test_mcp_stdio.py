@@ -5,7 +5,9 @@ from agent.mcp_client import build_mcp_client, get_agent_tools, invoke_tool
 
 @pytest.mark.asyncio
 async def test_role_discovery_and_real_stdio_calls(tmp_path):
-    client = build_mcp_client(marketplace_mode="local_mock", mock_db=tmp_path / "mock.sqlite3")
+    client = build_mcp_client(
+        marketplace_mode="local_mock", mock_db=tmp_path / "mock.sqlite3", portfolio_variant="keyword",
+    )
     assert await get_agent_tools(client, "analyst") == []
     writer = {tool.name: tool for tool in await get_agent_tools(client, "writer")}
     assert set(writer) == {"search_evidence", "get_case_study"}

@@ -13,3 +13,5 @@ build/
 data/processed/
 evals/results/*
 !evals/results/.gitkeep
+!evals/results/synthetic_rag.json
+!evals/results/synthetic_claim_probe.json

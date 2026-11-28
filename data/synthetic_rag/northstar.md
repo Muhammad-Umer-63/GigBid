@@ -1,0 +1,5 @@
+# Northstar tenant API
+
+This fictional portfolio case study describes an inventory service built with FastAPI and PostgreSQL. The API resolved a tenant identifier from an OAuth2 access token and rejected requests whose route tenant did not match the token. Postgres held inventory records with composite tenant and item keys. A contract test checked unauthorized access, validated request bodies, and verified that tenants received only their own inventory results. The prototype exposed a health endpoint and logged request IDs without printing tokens.
+
+Deployment was demonstrated using synthetic inventory and two fixture tenants. The mock retailer used the API to read item availability, reorder limits and supplier references. The review concentrated on tenant isolation and schema compatibility. Basic pytest checks covered 401 for an absent token, 403 for attempting a different tenant and successful responses for valid permissions. The project did not extend beyond a controlled demonstration.

@@ -12,4 +12,4 @@ lint:
 	ruff check .
 
 eval:
-	python -m evals.runners.run_demo_eval
+	python -m evals.runners.rag_eval

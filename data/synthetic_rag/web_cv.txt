@@ -1,0 +1,4 @@
+Synthetic profile: full-stack developer
+Frontend experience includes React and TypeScript coursework, accessible modal dialogs and browser integration tests.
+Backend coursework includes Python HTTP services, SQL data modeling and automated route checks.
+This fictional résumé provides broad skill evidence. Project-specific implementations appear in the matching case studies.
