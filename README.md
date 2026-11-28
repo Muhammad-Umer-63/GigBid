@@ -23,7 +23,8 @@ replacement for the instructor-provided GigSim data or evaluation sets.
 1. Create your own public GitHub repository.
 2. Copy this starter kit into the repository.
 3. Create a Python 3.11+ virtual environment.
-4. Install dependencies from `pyproject.toml` (adjust/pin versions after checking compatibility).
+4. In PowerShell, install the project and its pinned direct dependencies with
+   `.\.venv\Scripts\python.exe -m pip install -e ".[dev]"`.
 5. Copy `.env.example` to `.env` and fill local values. **Never commit `.env`.**
 6. Read `docs/GETTING_STARTED.md` and work through the TODO checklist.
 7. Keep the instructor-provided `gigsim/`, persona data, policy pack and evaluation assets unchanged.
@@ -47,3 +48,7 @@ replacement for the instructor-provided GigSim data or evaluation sets.
 
 ## Repository map
 See `docs/GETTING_STARTED.md` for the purpose of each major folder.
+
+The Phase 0 baseline uses Python 3.11.9, FastAPI 0.165.0, Pydantic 2.14.4,
+LangGraph 1.2.24, LangChain 1.5.2, MCP 1.30.0 and LangChain MCP Adapters 0.3.2.
+See [the viva guide](docs/VIVA_GUIDE.md) for the Windows checks and current scaffold limits.

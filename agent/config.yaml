@@ -4,16 +4,34 @@ marketplace:
 
 models:
   profile: open
-  nodes:
-    scout: qwen3-4b
-    analyst: qwen3-4b
-    risk_assessor: qwen3-4b
-    fit_matcher: qwen3-4b
-    pricing: qwen3-4b
-    writer: configure-your-model
-    critic: configure-your-model
-    client_liaison: configure-your-model
-  embeddings: nomic-embed-text
+  profiles:
+    open:
+      targets:
+        fast_chat:
+          provider: groq
+          model: openai/gpt-oss-20b
+        draft_chat:
+          provider: groq
+          model: openai/gpt-oss-120b
+        local_chat:
+          provider: ollama
+          model: qwen2.5:3b
+          base_url: http://127.0.0.1:11434
+      nodes:
+        scout: fast_chat
+        analyst: fast_chat
+        risk_assessor: fast_chat
+        fit_matcher: fast_chat
+        pricing: fast_chat
+        writer: draft_chat
+        critic: draft_chat
+        compliance: fast_chat
+        client_liaison: draft_chat
+      fallback: local_chat
+  embeddings:
+    provider: ollama
+    model: nomic-embed-text
+    base_url: http://127.0.0.1:11434
   reranker: bge-reranker-v2-m3
 
 budgets:

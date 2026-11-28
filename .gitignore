@@ -9,6 +9,7 @@ node_modules/
 .next/
 dist/
 build/
+*.egg-info/
 data/processed/
 evals/results/*
 !evals/results/.gitkeep
