@@ -17,6 +17,7 @@ from ollama import ResponseError
 from pydantic import ValidationError
 
 from agent.marketplace_port import Job
+from agent.observability import ServiceUnavailable
 from agent.settings import PROJECT_ROOT
 from agent.workflows import WorkflowKind, WorkflowService
 from apps.api.schemas.workspace import (
@@ -46,6 +47,14 @@ Service = Annotated[WorkflowService, Depends(get_service)]
 async def workflow_errors():
     try:
         yield
+    except ServiceUnavailable as exc:
+        messages = {
+            "marketplace": "Marketplace MCP is unavailable. Restore it and retry.",
+            "portfolio": "Portfolio retrieval is unavailable. Check Portfolio MCP and Ollama, then retry.",
+            "workspace": "Workspace MCP is unavailable. Restore it and retry.",
+            "model": "The model provider is unavailable or returned an invalid response. Check the backend configuration and retry.",
+        }
+        raise HTTPException(503, messages.get(exc.service, "An upstream service is unavailable.")) from None
     except LookupError as exc:
         if isinstance(exc, KeyError):
             logger.warning("Missing field from an upstream GigBid service.")

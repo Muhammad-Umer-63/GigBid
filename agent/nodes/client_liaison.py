@@ -4,11 +4,12 @@ import re
 from datetime import datetime
 
 from agent.handoffs import InterviewSlot, LiaisonReport
-from agent.nodes.risk_assessor import PATTERNS
+from agent.nodes.risk_assessor import PATTERNS, normalized_input
 from agent.state import ConversationState, event
 
 
 def classify_message(message: str) -> str:
+    message = normalized_input(message)
     if any(re.search(pattern, message, re.IGNORECASE) for pattern in PATTERNS.values()):
         return "suspicious"
     if re.search(r"\b(?:interview|call|meeting|availability|meet)\b", message, re.IGNORECASE):

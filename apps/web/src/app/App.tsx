@@ -99,13 +99,14 @@ export function App() {
   const [loadError, setLoadError] = useState('')
   const [detailError, setDetailError] = useState('')
   const [actionError, setActionError] = useState('')
+  const [retryReview, setRetryReview] = useState<{ run: Run; input: ReviewInput }>()
   const [working, setWorking] = useState<'bid' | 'conversation'>()
   const [report, setReport] = useState<RagReport>()
   const [reportError, setReportError] = useState('')
   const [incoming, setIncoming] = useState('')
   const [interviewDay, setInterviewDay] = useState('')
-  const bid = useRun('bid', bidId, working === 'bid')
-  const conversation = useRun('conversation', replyId, working === 'conversation')
+  const bid = useRun('bid', bidId, working === 'bid', !!actionError)
+  const conversation = useRun('conversation', replyId, working === 'conversation', !!actionError)
 
   async function loadJobs() {
     setLoadError('')
@@ -149,6 +150,7 @@ export function App() {
     setBidId('')
     setReplyId('')
     setActionError('')
+    setRetryReview(undefined)
   }
 
   async function start(kind: 'bid' | 'conversation') {
@@ -156,6 +158,7 @@ export function App() {
     const thread = window.crypto.randomUUID()
     setWorking(kind)
     setActionError('')
+    setRetryReview(undefined)
     if (kind === 'bid') setBidId(thread)
     else setReplyId(thread)
     try {
@@ -169,11 +172,15 @@ export function App() {
     if (working) return
     setWorking(run.kind)
     setActionError('')
+    setRetryReview(undefined)
     try {
       const updated = await api.review(run.kind, run.thread_id, input)
       if (run.kind === 'bid') bid.setRun(updated)
       else conversation.setRun(updated)
-    } catch (problem) { setActionError(errorMessage(problem)) }
+    } catch (problem) {
+      if (input.action === 'approve') setRetryReview({ run, input })
+      setActionError(errorMessage(problem))
+    }
     finally { setWorking(undefined) }
   }
 
@@ -201,6 +208,11 @@ export function App() {
 
   const selected = jobDetail?.job_id === jobId ? jobDetail : undefined
   const pageHeading = navigation.find(item => item.view === view)!.label
+  function retryButton(thread: string) {
+    return retryReview?.run.thread_id === thread
+      ? <button className="button" onClick={() => void review(retryReview.run, retryReview.input)}>Retry local save</button>
+      : null
+  }
   return <div className="app-shell">
     <aside className="sidebar">
       <div className="brand"><div className="brand-mark">G</div><div><strong>GigBid</strong><span>Freelancer workspace</span></div></div>
@@ -244,7 +256,7 @@ export function App() {
                   onClick={() => void start('bid')}>{bid.run ? 'Start new analysis' : 'Analyze job'}</button>
               </section>}
               {working === 'bid' && <p className="progress" role="status"><span /> {bid.run ? 'Updating bid workflow…' : 'Starting bid workflow…'}</p>}
-              {(actionError || (bidId && bid.error)) && <p className="error" role="alert">{actionError || bid.error}</p>}
+              {(actionError || (bidId && bid.error)) && <p className="error" role="alert">{actionError || bid.error} {retryButton(bidId)}</p>}
               {bidId && !bid.run && !working && !bid.error && !actionError && <p className="muted" role="status">Restoring saved thread…</p>}
               {bid.run && runPanels(bid.run)}
             </div>
@@ -270,7 +282,7 @@ export function App() {
             </form>
           </section>
           {working === 'conversation' && <p className="progress" role="status"><span /> Updating conversation…</p>}
-          {(actionError || loadError || (replyId && conversation.error)) && <p className="error" role="alert">{actionError || loadError || conversation.error}</p>}
+          {(actionError || loadError || (replyId && conversation.error)) && <p className="error" role="alert">{actionError || loadError || conversation.error} {retryButton(replyId)}</p>}
           {replyId && !conversation.run && !working && !conversation.error && !actionError && <p className="muted" role="status">Restoring saved thread…</p>}
           {conversation.run && runPanels(conversation.run)}
         </div>}

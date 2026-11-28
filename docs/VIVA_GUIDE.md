@@ -375,6 +375,34 @@ graph run and verified the RAG view at 390 pixels. TypeScript checking and the V
 production build passed. The production preview on port 4173 served the built page
 with HTTP 200, and its API proxy listed both mock jobs.
 
+## Phase E — Operations and final integration
+
+`apps/api/operations.py:trace_request()` issues `X-Request-ID`. Show the header in the
+browser Network panel. Find the same ID in the `gigbid` JSON lines. The graph adds
+the run ID in `agent/workflows.py:WorkflowService._invoke()`. In
+`agent/agent_services.py`, `read()` records MCP attempts, `generate()` records the Writer
+latency and tokens, and `verify()` records the verifier's metrics. Each uses
+`agent/observability.py:observe()` and the metadata allowlist in `log_event()`.
+
+Demonstrate the failure tests in `tests/integration/test_operations.py`. The outage case
+returns a sanitized 503 and stores no draft. The MCP test proves two attempts on
+transport failure. The injected job test inserts Unicode, a zero-width character and a
+line break. `agent/nodes/risk_assessor.py:normalized_input()` normalizes the text so
+`assess_risk()` detects the directive and skips before Writer. These are regression cases.
+The assignment's broader injection suite remains open.
+
+The repeat timing command is in [RUNBOOK.md](RUNBOOK.md). The final synthetic smoke
+had two suitable runs at a median of 7.76 seconds and 2,701 provider-reported total tokens.
+The two risky runs had a median of 3.02 seconds with zero tokens. Explain that these are
+small-sample wall-clock measurements. The operational timing log and provider token
+accounting answer different questions. See [PROJECT_WALKTHROUGH.md](PROJECT_WALKTHROUGH.md)
+for the complete browser-to-approval path and assignment coverage.
+
+The final regression passed 38 Python tests and six Chrome Playwright tests. Use
+`evals/results/local_browser_trace.json` to replay the exact request IDs, Writer and
+Verifier token totals, and the successful save from the browser-approved thread.
+The Vite build and generated TypeScript schema drift check passed.
+
 ### Questions for the viva
 
 - Why can character and word windows break a claim across chunks? Show overlapping spans and

@@ -1,0 +1,86 @@
+{
+  "scope": "local synthetic smoke only",
+  "method": "Sequential HTTP wall time, provider-reported total LLM tokens, drafts reaching review rejected after read.",
+  "aggregates": {
+    "pending_approval": {
+      "count": 2,
+      "expected_outcomes": 2,
+      "median_start_ms": 7758.33,
+      "max_start_ms": 7811.88,
+      "median_reported_llm_tokens": 2701.0
+    },
+    "skipped": {
+      "count": 2,
+      "expected_outcomes": 2,
+      "median_start_ms": 3024.78,
+      "max_start_ms": 3031.01,
+      "median_reported_llm_tokens": 0.0
+    }
+  },
+  "samples": [
+    {
+      "job_id": "sample-job-001",
+      "thread_id": "a8a8ec2f-6b9e-4bce-bb47-633ef8cfd3b8",
+      "request_id": "54427a2d731340d1bbff77cf16e1bcc7",
+      "status": "pending_approval",
+      "expected_status": "pending_approval",
+      "start_ms": 7811.88,
+      "snapshot_ms": 13.19,
+      "reported_llm_tokens": 2940,
+      "model_steps": [
+        {
+          "node": "writer",
+          "reported_tokens": 1489
+        },
+        {
+          "node": "claim_verification",
+          "reported_tokens": 1451
+        }
+      ],
+      "reject_ms": 16.32
+    },
+    {
+      "job_id": "sample-job-001",
+      "thread_id": "1fe0d1c3-a058-4176-8027-5be2344649ea",
+      "request_id": "bcfcc82eb78f41b3a19b4cb42ce7d659",
+      "status": "pending_approval",
+      "expected_status": "pending_approval",
+      "start_ms": 7704.77,
+      "snapshot_ms": 9.4,
+      "reported_llm_tokens": 2462,
+      "model_steps": [
+        {
+          "node": "writer",
+          "reported_tokens": 1405
+        },
+        {
+          "node": "claim_verification",
+          "reported_tokens": 1057
+        }
+      ],
+      "reject_ms": 17.01
+    },
+    {
+      "job_id": "sample-job-002",
+      "thread_id": "19f1900a-3b7a-41c3-8730-b8f50b1c1ded",
+      "request_id": "0b22605bf67645109b357a3da5726629",
+      "status": "skipped",
+      "expected_status": "skipped",
+      "start_ms": 3031.01,
+      "snapshot_ms": 9.96,
+      "reported_llm_tokens": 0,
+      "model_steps": []
+    },
+    {
+      "job_id": "sample-job-002",
+      "thread_id": "086cae6f-cb0a-49e7-8f3e-423bdf4b7230",
+      "request_id": "9c0c49faa0994c149b944cf38ac7ed75",
+      "status": "skipped",
+      "expected_status": "skipped",
+      "start_ms": 3018.55,
+      "snapshot_ms": 9.15,
+      "reported_llm_tokens": 0,
+      "model_steps": []
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "scope": "synthetic local demo only",
+  "source": "Chrome Playwright suitable-job approval and backend metadata-only logs",
+  "thread_id": "dfc9ebac-c168-42f6-9a63-d37217457471",
+  "job_id": "sample-job-001",
+  "final_status": "saved",
+  "reported_llm_tokens": 2846,
+  "draft_id": "local-e1568018c9114d2284debdf5c130b397",
+  "connects_spent": 0,
+  "evidence_ids": [
+    "evidence-001"
+  ],
+  "events": [
+    {
+      "event": "mcp_read",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "role": "scout",
+      "tool": "get_job",
+      "attempt": 1,
+      "status": "ok",
+      "elapsed_ms": 680.13
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "scout"
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "risk_assessor"
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "analyst"
+    },
+    {
+      "event": "mcp_read",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "role": "fit_matcher",
+      "tool": "search_evidence",
+      "attempt": 1,
+      "status": "ok",
+      "elapsed_ms": 2496.59
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "fit_matcher"
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "decide"
+    },
+    {
+      "event": "mcp_read",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "role": "pricing",
+      "tool": "get_connects_balance",
+      "attempt": 1,
+      "status": "ok",
+      "elapsed_ms": 679.3
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "pricing"
+    },
+    {
+      "event": "model_call",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "role": "writer",
+      "model": "openai/gpt-oss-120b",
+      "tokens": 1448,
+      "status": "ok",
+      "elapsed_ms": 2179.61
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "writer"
+    },
+    {
+      "event": "model_call",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "role": "claim_verifier",
+      "model": "openai/gpt-oss-20b",
+      "tokens": 1398,
+      "status": "ok",
+      "elapsed_ms": 1432.38
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "claim_verification"
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "critic"
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "compliance"
+    },
+    {
+      "event": "mcp_preview",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "tool": "create_proposal_draft",
+      "status": "ok",
+      "elapsed_ms": 685.73
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "dry_run"
+    },
+    {
+      "event": "node_update",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "__interrupt__"
+    },
+    {
+      "event": "workflow",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "status": "ok",
+      "elapsed_ms": 8211.75
+    },
+    {
+      "event": "http",
+      "request_id": "b39487b23b0147faac1dbe24755fd7bb",
+      "run_id": "",
+      "method": "POST",
+      "route": "/api/jobs/{job_id}/bids",
+      "status": 201,
+      "elapsed_ms": 8237.04
+    },
+    {
+      "event": "node_update",
+      "request_id": "1a1312f3b8a64f608cbcd8a26ff6ac4b",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "human_approval"
+    },
+    {
+      "event": "mcp_save",
+      "request_id": "1a1312f3b8a64f608cbcd8a26ff6ac4b",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "tool": "create_proposal_draft",
+      "status": "ok",
+      "elapsed_ms": 605.8
+    },
+    {
+      "event": "node_update",
+      "request_id": "1a1312f3b8a64f608cbcd8a26ff6ac4b",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "node": "save_local_draft"
+    },
+    {
+      "event": "workflow",
+      "request_id": "1a1312f3b8a64f608cbcd8a26ff6ac4b",
+      "run_id": "bid:dfc9ebac-c168-42f6-9a63-d37217457471",
+      "status": "ok",
+      "elapsed_ms": 614.76
+    },
+    {
+      "event": "http",
+      "request_id": "1a1312f3b8a64f608cbcd8a26ff6ac4b",
+      "run_id": "",
+      "method": "POST",
+      "route": "/api/runs/{kind}/{thread_id}/approval",
+      "status": 200,
+      "elapsed_ms": 634.4
+    }
+  ]
+}

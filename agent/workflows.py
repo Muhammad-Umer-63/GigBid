@@ -18,6 +18,7 @@ from agent.graphs.conversation_graph import build_conversation_graph
 from agent.handoffs import ApprovalInput
 from agent.marketplace_port import DraftText, Identifier
 from agent.mcp_client import build_mcp_client
+from agent.observability import log_event, observe, run_id
 from agent.settings import PROJECT_ROOT, load_config
 from agent.state import JSON
 
@@ -70,12 +71,25 @@ class WorkflowService:
         )
 
     async def _invoke(self, graph, input_value, config, on_step: StepListener | None) -> None:
-        if on_step is None:
-            await graph.ainvoke(input_value, config, durability="sync")
-            return
-        async for update in graph.astream(input_value, config, durability="sync", stream_mode="updates"):
-            for node in update:
-                on_step(node)
+        # API thread IDs are UUIDs. Hash a CLI-supplied label before writing it to logs.
+        from hashlib import sha256
+        from uuid import UUID
+
+        kind, thread = config["configurable"]["thread_id"].split(":", 1)
+        try:
+            label = str(UUID(thread))
+        except ValueError:
+            label = sha256(thread.encode()).hexdigest()[:16]
+        token = run_id.set(f"{kind}:{label}")
+        try:
+            with observe("workflow"):
+                async for update in graph.astream(input_value, config, durability="sync", stream_mode="updates"):
+                    for node in update:
+                        log_event("node_update", node=node)
+                        if on_step is not None:
+                            on_step(node)
+        finally:
+            run_id.reset(token)
 
     async def _start(
         self, kind: WorkflowKind, thread_id: str, state: JSON, on_step: StepListener | None,

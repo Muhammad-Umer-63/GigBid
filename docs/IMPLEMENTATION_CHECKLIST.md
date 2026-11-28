@@ -1,6 +1,6 @@
 # Assignment Requirement Tracker
 
-Updated after Phase D. **Implemented** means a working implementation was exercised.
+Updated after Phase E. **Implemented** means a working implementation was exercised.
 **Partial** means some behavior was exercised and the listed work remains.
 **Pending** identifies work without a working implementation yet.
 
@@ -19,7 +19,7 @@ and labeled dev set are absent. Current fixture results are local demonstrations
 | A3. Workspace availability, tentative hold and email draft | Implemented | `mcp_servers/workspace/server.py`, `mcp_servers/local_support.py` | In-memory MCP tests cover hold and email previews and replay, conflicting holds and availability. Availability also exercised over stdio. | Uses the assignment's permitted local mock, with fixed slot times and SQLite storage. |
 | A4. Official Upwork OAuth with Streamable HTTP | Pending | Planned `mcp_servers/marketplace/adapters/upwork_live.py` | None | Discovery, tool mapping, encrypted per-user tokens and platform-confirmed draft flow |
 | A5. Additional third-party MCP and trust rationales | Partial | `docs/TOOLS.md` | Trust rationales recorded | Connect and exercise the official Upwork and a third-party server such as GitHub. |
-| A6. Client allowlists, timeouts, retries and degraded mode | Partial | `agent/mcp_client.py` | Role subsets and real stdio discovery/invocation tested. The timeouts are 45 seconds for Portfolio and 10 seconds for Marketplace and Workspace. | Backoff, retry and outage recovery tests, queue and UI behavior |
+| A6. Client allowlists, timeouts, retries and degraded mode | Partial | `agent/mcp_client.py`, `agent/agent_services.py`, `apps/api/routers/workspace.py` | Real stdio, MCP timeouts, one bounded read retry, sanitized 503 and manual recovery covered. | Queued recovery, remote rate-limit handling and full degraded UI scenarios |
 | A7. In-memory tests, schema snapshot, Inspector | Partial | `tests/contract/test_mcp_contract.py`, `tests/contract/mcp_tool_schema_sha256.json`, `tests/integration/test_mcp_stdio.py` | Input and output schemas and annotations hashed for 13 tools. Schema hashes still match after the RAG backend change. | Inspector screenshots and integration against official GigSim |
 | Part A demonstration | Partial | `evals/runners/demo_mcp.py`, `agent/settings.py`, `agent/prompts/mcp_draft_v1.md` | Synthetic job flowed through MCP and hosted Groq. Phase B added evidence verification before local preview. Ollama produced a Phase A preview. | Official GigSim job run |
 | R&D A. Fine-grained, coarse and redesigned tools on 40 labeled tasks | Pending | Planned `evals/runners/` | None | Task set and three real runs measuring tool selection, argument accuracy and tokens |
@@ -61,15 +61,15 @@ and labeled dev set are absent. Current fixture results are local demonstrations
 | Requirement | Status | Source | Verification | Remaining limitations |
 |---|---|---|---|---|
 | E1. Redis worker, schedules and idempotent processing | Pending | `worker/README.md` is a scaffold | SQLite local-draft retries tested independently | Worker, saved search schedules, durable work and run deduplication |
-| E2. CI, smoke evaluation and gates | Partial | `.github/workflows/ci.yml`, `Makefile`, `tests/`, `apps/web/tests/e2e/` | Local Python and Playwright suites passed, with reproducible synthetic retrieval results. | Playwright in GitHub Actions, official 30-job smoke evaluation and gates |
-| E3. Trace propagation and node cost | Partial | `agent/state.py`, `agent/workflows.py`, `evals/results/local_workflow_demo.json` | CLI captured real graph node transitions and hosted token usage. | Tracing backend, shared end-to-end trace IDs, audit correlation and dollar cost |
-| E4. Injection, PII, encrypted OAuth and tenant isolation | Pending | Prompt groundwork in `agent/prompts/` | Hosted output manually reviewed | Measured injection resistance, redaction, encrypted tokens and per-tenant queries |
-| E5. Declare and measure p95 latency and cost budgets | Pending | Planned `evals/runners/`, `docs/RUNBOOK.md` | One model call yielded token counts | Budget declarations, measured workload results and optimization |
+| E2. CI, smoke evaluation and gates | Partial | `.github/workflows/ci.yml`, `tests/`, `apps/web/tests/e2e/` | CI definition runs Python tests, frontend build, schema drift and offline browser smoke. | Remote CI run, official 30-job smoke evaluation and accuracy gates |
+| E3. Trace propagation and node cost | Partial | `apps/api/operations.py`, `agent/observability.py`, `agent/workflows.py`, `agent/agent_services.py` | HTTP request IDs correlate with graph node, MCP and model events. Logs carry durations and model token totals. | External sink, cross-worker observability and dollar cost |
+| E4. Injection, PII, encrypted OAuth and tenant isolation | Partial | `agent/nodes/risk_assessor.py`, `agent/nodes/compliance.py`, `agent/observability.py`, `tests/integration/test_operations.py` | Injection skips before Writer. Tests cover normalized suspicious messages, contact rules and private text exclusion from logs. | Official attack suite, broader defenses, audit redaction, encrypted OAuth and tenant authorization |
+| E5. Declare and measure p95 latency and cost budgets | Partial | `evals/runners/ops_smoke.py`, `evals/results/local_ops_smoke.json` | Four actual HTTP runs measured latency and tokens. Eligible fixtures had a 7.76 s median and 2,701 median tokens. Risky runs skipped with zero tokens. | Representative p95, operational targets, cost in USD and larger workload comparison |
 | E6. Compose, public deployment and reviewer account | Pending | `infra/docker-compose.yml` is a stub | Python install and local service smoke checks | Service packaging, Compose stack, public URL and reviewer access |
 
 ## Submission and viva
 
 | Requirement | Status | Source | Verification | Remaining limitations |
 |---|---|---|---|---|
-| AI disclosure, viva preparation and documentation | Partial | `docs/AI_USAGE.md`, `docs/VIVA_GUIDE.md`, `docs/TOOLS.md`, `docs/DATA_CARD.md`, `docs/ARCHITECTURE.md` | Phase 0 and Phase A source, checks and limitations recorded | Extend after each phase and record the student's own checks and corrections. |
+| AI disclosure, viva preparation and documentation | Implemented | `docs/AI_USAGE.md`, `docs/VIVA_GUIDE.md`, `docs/PROJECT_WALKTHROUGH.md`, `docs/RUNBOOK.md` | System and exact entry points documented from React to human approval, with observed evidence and known limitations. | Student review and corrections before the viva |
 | Report, policy update, signature extension and portfolio artifacts | Pending | `README.md`, `docs/EXTENSION.md`, `docs/RUNBOOK.md` | None | R&D PDF, failure analysis, extension and evaluation, demo GIF/video, published Portfolio MCP, trace links, technical write-up, résumé bullet and reviewed submission |

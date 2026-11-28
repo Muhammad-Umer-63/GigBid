@@ -99,7 +99,7 @@ test('SSE receives actual graph node updates', async ({ page }) => {
   expect(result.nodes).toContain('decide')
 })
 
-test('evaluation displays the measured result on a mobile viewport', async ({ page }) => {
+test('evaluation displays the measured result on a mobile viewport @offline', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const response = page.waitForResponse(value => value.url().endsWith('/api/evaluations/rag'))
   await page.goto('/?view=evaluation')
@@ -107,4 +107,11 @@ test('evaluation displays the measured result on a mobile viewport', async ({ pa
   await expect(page.getByRole('row', { name: /^V2 / })).toContainText(report.variants.v2.aggregate.ndcg_at_10.toFixed(3))
   await expect(page.getByText('local_mock', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})
+
+test('marketplace MCP lists the two local starter jobs @offline', async ({ page }) => {
+  await page.goto('/')
+  const jobs = page.getByRole('region', { name: 'Marketplace jobs' })
+  await expect(jobs.getByRole('button')).toHaveCount(2)
+  await expect(page.getByRole('heading', { name: 'Build a customer churn prediction baseline' })).toBeVisible()
 })

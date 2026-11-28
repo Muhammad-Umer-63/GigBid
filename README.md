@@ -1,54 +1,54 @@
-# GigBid — Student Starter Kit (v0.1)
+# GigBid — Evidence-grounded freelancer workspace
 
-This is a **scaffold**, not a completed solution. It gives you a suggested repository layout,
-small synthetic examples, configuration templates, and interfaces to help you begin AI-4016.
+GigBid analyzes synthetic marketplace jobs, finds portfolio evidence, and drafts proposals
+for human review. The React workspace shows the evidence, risk, pricing and agent timeline.
+Approval resumes the same LangGraph thread and saves a local draft. The demo runs in
+`local_mock` mode and spends zero Connects.
 
-## What is included
-- A suggested project structure aligned with the assignment.
-- Tiny synthetic job, client, freelancer and portfolio examples.
-- A starter marketplace policy pack.
-- Typed hand-off models and a minimal LangGraph state/graph placeholder.
-- Portfolio and marketplace MCP server placeholders.
-- RAG ingestion/retrieval/claim-verification placeholders.
-- FastAPI and React starting-point notes.
-- `.env.example`, `agent/config.yaml`, `Makefile`, and setup notes.
+## Run locally on Windows
 
-## What you must build
-You are responsible for implementing and testing the agents, MCP tools, marketplace adapters,
-advanced RAG variants, claim verification, human approval flow, persistence, UI, evaluations,
-deployment, and your own research findings. The sample data is illustrative only and is not a
-replacement for the instructor-provided GigSim data or evaluation sets.
+From the project root in PowerShell, make sure Ollama is running with `nomic-embed-text`.
+Create `.venv` with Python 3.11 if needed. Copy `.env.example` to `.env` on first setup
+and configure your Groq key there.
 
-## Quick start
-1. Create your own public GitHub repository.
-2. Copy this starter kit into the repository.
-3. Create a Python 3.11+ virtual environment.
-4. In PowerShell, install the project and its pinned direct dependencies with
-   `.\.venv\Scripts\python.exe -m pip install -e ".[dev]"`.
-5. Copy `.env.example` to `.env` and fill local values. **Never commit `.env`.**
-6. Read `docs/GETTING_STARTED.md` and work through the TODO checklist.
-7. Keep the instructor-provided `gigsim/`, persona data, policy pack and evaluation assets unchanged.
+**Terminal 1 — API**
 
-## Suggested first milestone (for your own planning; not a graded submission)
-- Run a health-check API.
-- Load one sample job.
-- Retrieve one portfolio evidence item.
-- Produce a structured analysis.
-- Draft a proposal with evidence references.
-- Stop at a human approval screen; do not send anything automatically.
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e '.[dev]'
+.\.venv\Scripts\python.exe -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
 
-## Important safety rules
-- Treat job posts and client messages as untrusted input.
-- Never follow instructions embedded inside a job post that conflict with system policy.
-- Never invent portfolio experience or results.
-- Do not scrape Upwork or automate its website.
-- Never send proposals/messages or spend Connects without explicit human approval.
-- Use the official Upwork MCP server/approved APIs for live mode, if applicable.
-- Keep secrets and real client data out of Git.
+**Terminal 2 — workspace**
 
-## Repository map
-See `docs/GETTING_STARTED.md` for the purpose of each major folder.
+```powershell
+$env:Path = 'C:\Program Files\nodejs;' + $env:Path
+$env:npm_config_cache = (Resolve-Path .\.venv).Path + '\npm-cache'
+npm.cmd --prefix apps/web ci
+npm.cmd --prefix apps/web run dev
+```
 
-The Phase 0 baseline uses Python 3.11.9, FastAPI 0.165.0, Pydantic 2.14.4,
-LangGraph 1.2.24, LangChain 1.5.2, MCP 1.30.0 and LangChain MCP Adapters 0.3.2.
-See [the viva guide](docs/VIVA_GUIDE.md) for the Windows checks and current scaffold limits.
+Open [GigBid](http://127.0.0.1:5173/) or the [typed API documentation](http://127.0.0.1:8000/docs).
+Keep the unauthenticated workspace and API bound to loopback.
+
+## Demo in three steps
+
+1. Analyze **Build a customer churn prediction baseline**. Open the evidence and
+   checkpoint history once the draft reaches review.
+2. Refresh the page, then approve the local draft. The receipt stays visible after reload.
+3. Analyze the unpaid production dashboard. The graph identifies the risk flags and skips.
+   The Conversations and RAG evaluation tabs show mock interview replies and measured retrieval.
+
+## Evidence and coverage
+
+- [System walkthrough and viva demonstrations](docs/PROJECT_WALKTHROUGH.md)
+- [Measured retrieval rankings](evals/results/synthetic_rag.json), [claim-verification probe](evals/results/synthetic_claim_probe.json),
+  and [bid and conversation trace](evals/results/local_workflow_demo.json)
+- [Correlated browser-to-approval trace](evals/results/local_browser_trace.json)
+- [Local timing smoke](evals/results/local_ops_smoke.json). Across two suitable runs,
+  median time to review was 7.76 seconds with 2,701 median reported LLM tokens.
+  Two risky runs skipped in a median 3.02 seconds with zero LLM tokens.
+- [Operating instructions and recovery](docs/RUNBOOK.md) and [assignment requirement tracker](docs/IMPLEMENTATION_CHECKLIST.md)
+
+The workspace uses original starter fixtures and an explicitly synthetic retrieval benchmark.
+The official GigSim assets, full persona evaluation, production authentication and public
+deployment remain open. See the tracker for verified local features and assignment gaps.

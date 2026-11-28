@@ -6,6 +6,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 node_modules/
+.vite/
 apps/web/test-results/
 apps/web/playwright-report/
 .next/
@@ -18,3 +19,5 @@ evals/results/*
 !evals/results/synthetic_rag.json
 !evals/results/synthetic_claim_probe.json
 !evals/results/local_workflow_demo.json
+!evals/results/local_ops_smoke.json
+!evals/results/local_browser_trace.json

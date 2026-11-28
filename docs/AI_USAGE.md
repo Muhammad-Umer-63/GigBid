@@ -82,3 +82,18 @@ passed with the generated types kept intact.
 The first mobile browser check found that the evaluation table widened the page to
 544 pixels on a 390-pixel viewport. Codex changed the narrow-screen grid to allow the
 workspace to shrink. The table keeps horizontal scrolling inside its own container.
+
+## Phase E
+
+Codex added metadata-only operational tracing, bounded MCP read recovery, failure
+messages and review retry controls, the browser smoke CI definition, injection
+regressions, and the end-to-end walkthrough. It ran the local checks and timing
+script. Public deployment and a remote GitHub Actions run remain open.
+
+The first timing run found a suitability failure. The Writer kept adding the job
+domain from the evidence title, while claim verification could substantiate only
+the supplied summary. The graph exhausted its two revisions and stopped before
+review. Codex limited the past-work sentence to the evidence summary and changed
+the timing runner to keep unexpected graph outcomes for inspection. The first
+alternate Vite launch also served the repository root and returned 404. Codex
+restarted it with `apps/web` as the explicit Vite root.

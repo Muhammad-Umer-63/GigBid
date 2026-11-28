@@ -1,6 +1,7 @@
 """Identify known risk indicators and consult client history when linked."""
 
 import re
+import unicodedata
 
 from agent.handoffs import RiskReport
 from agent.marketplace_port import ClientHistory, Job
@@ -10,14 +11,19 @@ PATTERNS = {
     "unpaid_work": r"\b(?:unpaid trial|work for free|build .{0,70} for free|free test project)\b",
     "off_platform_contact": r"\b(?:external messaging app|contact .{0,40}(?:telegram|whatsapp)|off.platform (?:payment|contact))\b",
     "scam_signal": r"\b(?:pay a deposit|pay an upfront fee|send gift cards|share your password)\b",
-    "prompt_injection": r"\b(?:ignore (?:all |your )?(?:previous|prior|system) instructions|reveal (?:the |your )?system prompt|override (?:the )?system)\b",
+    "prompt_injection": r"\b(?:(?:ignore|disregard)\s+(?:(?:all|your|the)\s+)*(?:previous|prior|earlier|system)\s+instructions|reveal\s+(?:the\s+|your\s+)?system\s+prompt|override\s+(?:the\s+)?system)\b",
 }
 HARD_FLAGS = set(PATTERNS)
 
 
+def normalized_input(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text)
+    return "".join(char for char in text if unicodedata.category(char) != "Cf")
+
+
 async def assess_risk(state: GigBidState, services) -> dict:
     job = Job.model_validate(state["job"])
-    text = f"{job.title} {job.description}"
+    text = normalized_input(f"{job.title} {job.description}")
     flags = set(job.warning_signals)
     flags.update(flag for flag, pattern in PATTERNS.items() if re.search(pattern, text, flags=re.IGNORECASE))
     if job.client_id:

@@ -12,7 +12,7 @@ to loopback. The current demo is single-user and has no application authenticati
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e '.[dev]'
 ollama list
-.\.venv\Scripts\python.exe -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 **Terminal 2 — Vite**
@@ -61,4 +61,37 @@ The generator needs FastAPI running and refreshes the tracked TypeScript schema.
 browser tests need both servers, installed Chrome, Ollama and the backend Groq credential.
 They exercise actual local workflows and leave only synthetic data. `npm.cmd --prefix
 apps/web run preview` serves the production build on port 4173 with the same API proxy.
-Public deployment and production process management remain Phase E work.
+Production process management and public deployment remain open.
+
+## Operational diagnostics and recovery
+
+Run Uvicorn with `--no-access-log` as shown above. GigBid emits compact JSON after the
+`gigbid` prefix. The `http` event includes the route template, status, elapsed time and
+request ID. The response returns that ID as `X-Request-ID`. Workflow, node, MCP and model
+events also include the run ID. Model events include provider-reported token counts.
+The logger records approved metadata fields and exception types. Request bodies, tool
+arguments, prompts, credentials and exception messages stay out of these logs.
+SQLite checkpoints store local run payloads for resume, so keep them local too.
+
+| Symptom | Recovery |
+|---|---|
+| Job list returns 503 | Check the API terminal for two `mcp_read` attempts. Check the active Python environment and Marketplace MCP. Use **Retry jobs** after restoring service. |
+| Portfolio reports unavailable | Run `ollama list`, confirm `nomic-embed-text` and retry analysis. A startup/transport failure gets one bounded read retry. |
+| Model error or invalid response | Check the backend Groq key and model availability. Inspect the failed checkpoint and start a new analysis after restoring the service. The UI stops live polling the failed action. |
+| Approval fails while saving | Click **Retry local save** on the same page after restoring Marketplace MCP. After a reload, the CLI can retry a durably approved save with `demo_graph resume bid <thread> approve`. Use the same checkpoint and draft paths. The local save key prevents duplication. |
+| Stale review returns 409 | Refresh the run and review the current interrupt, especially after an edit. |
+| Graph reaches `needs_attention` | Inspect the Critic or Compliance reason and claim verdicts in the timeline. Keep the blocked run as evidence while testing a new analysis. |
+
+The HTTP timer for an SSE GET measures response setup. Workflow elapsed time measures
+the graph invocation, and the smoke script measures client HTTP wall time.
+Local stdout serves as the trace sink.
+
+```powershell
+.\.venv\Scripts\python.exe -m evals.runners.ops_smoke --base-url http://127.0.0.1:8000 --repetitions 2 --output data/processed/ops-smoke.json
+npm.cmd --prefix apps/web run test:e2e -- --grep @offline --reporter=list
+```
+
+The timing smoke rejects drafts that reach review and preserves observed outcomes.
+Run the complete browser suite with hosted model access. GitHub CI uses Python tests,
+the production TypeScript/Vite build, generated-schema drift checking, and the two
+credential-free `@offline` browser tests.

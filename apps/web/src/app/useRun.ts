@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, errorMessage, type Kind, type Run } from '../lib/api/client'
 
-export function useRun(kind: Kind, thread: string, working: boolean) {
+export function useRun(kind: Kind, thread: string, working: boolean, paused = false) {
   const [latest, setLatest] = useState<Run>()
   const [error, setError] = useState('')
 
@@ -21,7 +21,7 @@ export function useRun(kind: Kind, thread: string, working: boolean) {
         if (stopped) return
         setLatest(snapshot)
         setError('')
-        if (working || snapshot.status === 'running' || snapshot.status === 'approved') {
+        if (!paused && (working || snapshot.status === 'running' || snapshot.status === 'approved')) {
           timer = window.setTimeout(poll, 1800)
         } else {
           source.close()
@@ -45,7 +45,7 @@ export function useRun(kind: Kind, thread: string, working: boolean) {
       window.clearTimeout(timer)
       source.close()
     }
-  }, [kind, thread, working])
+  }, [kind, thread, working, paused])
 
   return { run: latest?.thread_id === thread ? latest : undefined, setRun: setLatest, error }
 }
